@@ -57,7 +57,7 @@
     margin: 0;
   }
   .fig-sub {
-    font-size: 12.5px;
+    font-size: 12.2px;
     font-weight: 500;
     color: var(--subtle-foreground);
     margin: 0;
@@ -78,9 +78,9 @@
 <div class="canvas" id="diagram">
   <div class="fig-header">
     <p class="fig-title">Bitcoin Cash Post-Quantum Readiness Roadmap</p>
-    <p class="fig-sub">Prepare today without a new upgrade · Parallel consensus tracks · Long-term agility</p>
+    <p class="fig-sub">Preserve the coins · Replace the cryptography · Give original holders every advantage</p>
   </div>
-  <svg viewBox="0 0 940 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bitcoin Cash 8-Step Post-Quantum Readiness Roadmap with immediate Track A work and parallel Track B network upgrades">
+  <svg viewBox="0 0 940 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bitcoin Cash 8-Step Post-Quantum Readiness Roadmap with immediate Track A work and parallel Track B network upgrades">
     <defs>
       <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
         <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
@@ -100,129 +100,126 @@
     </defs>
 
     <!-- TRACK A BAND -->
-    <rect x="8" y="8" width="924" height="224" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
+    <rect x="8" y="8" width="924" height="226" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
     <rect x="22" y="20" width="318" height="24" rx="12" fill="var(--success-bg)" stroke="#86efac" stroke-width="1"/>
     <text x="181" y="36" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--success-text)">TRACK A: NO NEW NETWORK UPGRADE REQUIRED</text>
-    <text x="352" y="36" font-size="12.2" class="sub">Start today (boosted by May '27 1-min blocks, CHIP-2025-03)</text>
+    <text x="352" y="36" font-size="12.2" class="sub">Immediate protection and preparation (1–2 independent; 3–4 coordinated)</text>
 
     <!-- Sub-group divider between Proactive Custody (1-2) and Advance Commitments (3-5) -->
-    <line x1="378" y1="58" x2="378" y2="216" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="378" y1="58" x2="378" y2="218" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4"/>
 
-    <!-- Step 1 -->
-    <rect x="22" y="56" width="162" height="162" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <!-- Step 1 (Independent) -->
+    <rect x="22" y="56" width="164" height="164" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="32" y="66" width="82" height="20" rx="10" fill="var(--success-bg)"/>
     <text x="73" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--success-text)">AVAILABLE</text>
     <text x="32" y="108" font-size="13.5" class="title">1. Wallet Practices</text>
     <text x="32" y="130" font-size="11.5" class="body">Single-use keys keep</text>
     <text x="32" y="147" font-size="11.5" class="body">pubkeys hashed at rest.</text>
-    <text x="32" y="169" font-size="11.5" class="body">May '27 1-min blocks</text>
-    <text x="32" y="186" font-size="11.5" class="body">cut spend window 10x.</text>
+    <text x="32" y="169" font-size="11.5" class="body">May 2027: 1-minute</text>
+    <text x="32" y="186" font-size="11.5" class="body">target block interval.</text>
 
-    <!-- Arrow 1->2 -->
-    <line x1="184" y1="137" x2="195" y2="137" stroke="var(--subtle-foreground)" stroke-width="1.6" marker-end="url(#arr)"/>
-
-    <!-- Step 2 -->
-    <rect x="198" y="56" width="164" height="162" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <!-- Step 2 (Independent — no sequential arrow from Step 1) -->
+    <rect x="198" y="56" width="166" height="164" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="208" y="66" width="108" height="20" rx="10" fill="var(--success-bg)"/>
     <text x="262" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--success-text)">DEMONSTRATED</text>
     <text x="208" y="108" font-size="13.5" class="title">2. Script PQ Vaults</text>
     <text x="208" y="130" font-size="11.5" class="body">Mainnet Script vaults</text>
-    <text x="208" y="147" font-size="11.5" class="body">work today.</text>
-    <text x="208" y="169" font-size="11.5" class="body">Audit contracts and</text>
-    <text x="208" y="186" font-size="11.5" class="body">ship in node wallets.</text>
+    <text x="208" y="147" font-size="11.5" class="body">work today. Audit,</text>
+    <text x="208" y="164" font-size="11.5" class="body">verify interop, and</text>
+    <text x="208" y="181" font-size="11.5" class="body">ship in node wallets.</text>
 
     <!-- Step 3 -->
-    <rect x="394" y="56" width="164" height="162" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="394" y="56" width="162" height="164" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="404" y="66" width="102" height="20" rx="10" fill="var(--warning-bg)"/>
     <text x="455" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--warning-text)">STANDARDIZE</text>
     <text x="404" y="108" font-size="13.5" class="title">3. Commit Format</text>
-    <text x="404" y="130" font-size="11.5" class="body">Reserve one opcode</text>
-    <text x="404" y="147" font-size="11.5" class="body">and specify a minimal</text>
-    <text x="404" y="164" font-size="11.5" class="body">sealed envelope for</text>
-    <text x="404" y="181" font-size="11.5" class="body">advance commitments.</text>
+    <text x="404" y="130" font-size="11.5" class="body">Align in principle,</text>
+    <text x="404" y="147" font-size="11.5" class="body">reserve one opcode,</text>
+    <text x="404" y="164" font-size="11.5" class="body">and specify a minimal</text>
+    <text x="404" y="181" font-size="11.5" class="body">sealed commitment.</text>
 
-    <!-- Arrow 3->4 -->
-    <line x1="558" y1="137" x2="569" y2="137" stroke="var(--subtle-foreground)" stroke-width="1.6" marker-end="url(#arr)"/>
+    <!-- Coordinated Connector 3 <-> 4 -->
+    <line x1="559" y1="138" x2="571" y2="138" stroke="var(--warning)" stroke-width="1.7" marker-start="url(#arr)" marker-end="url(#arr)"/>
 
     <!-- Step 4 -->
-    <rect x="572" y="56" width="164" height="162" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <rect x="582" y="66" width="102" height="20" rx="10" fill="var(--warning-bg)"/>
-    <text x="633" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--warning-text)">STANDARDIZE</text>
-    <text x="582" y="108" font-size="13.5" class="title">4. Backup Recovery</text>
-    <text x="582" y="130" font-size="11.5" class="body">Standardize hardened</text>
-    <text x="582" y="147" font-size="11.5" class="body">derivation and verify</text>
-    <text x="582" y="164" font-size="11.5" class="body">cross-wallet restore</text>
-    <text x="582" y="181" font-size="11.5" class="body">before broad rollout.</text>
+    <rect x="574" y="56" width="162" height="164" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="584" y="66" width="102" height="20" rx="10" fill="var(--warning-bg)"/>
+    <text x="635" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--warning-text)">STANDARDIZE</text>
+    <text x="584" y="108" font-size="13.5" class="title">4. Backup Recovery</text>
+    <text x="584" y="130" font-size="11.5" class="body">Standardize hardened</text>
+    <text x="584" y="147" font-size="11.5" class="body">derivation &amp; backups;</text>
+    <text x="584" y="164" font-size="11.5" class="body">verify cross-wallet</text>
+    <text x="584" y="181" font-size="11.5" class="body">restoration first.</text>
 
-    <!-- Arrow 4->5 -->
-    <line x1="736" y1="137" x2="747" y2="137" stroke="var(--subtle-foreground)" stroke-width="1.6" marker-end="url(#arr)"/>
+    <!-- Arrow (3+4) -> 5 -->
+    <line x1="736" y1="138" x2="749" y2="138" stroke="var(--subtle-foreground)" stroke-width="1.7" marker-end="url(#arr)"/>
 
     <!-- Step 5 -->
-    <rect x="750" y="56" width="166" height="162" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <rect x="760" y="66" width="84" height="20" rx="10" fill="var(--warning-bg)"/>
-    <text x="802" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--warning-text)">PROPOSED</text>
-    <text x="760" y="108" font-size="13.5" class="title">5. Wallet Opt-In</text>
-    <text x="760" y="130" font-size="11.5" class="body">Wallets offer user-</text>
-    <text x="760" y="147" font-size="11.5" class="body">approved advance</text>
-    <text x="760" y="164" font-size="11.5" class="body">commitments for</text>
-    <text x="760" y="181" font-size="11.5" class="body">exposed keys.</text>
+    <rect x="752" y="56" width="164" height="164" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="762" y="66" width="84" height="20" rx="10" fill="var(--warning-bg)"/>
+    <text x="804" y="80" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--warning-text)">PROPOSED</text>
+    <text x="762" y="108" font-size="13.5" class="title">5. Opt-In Commits</text>
+    <text x="762" y="130" font-size="11.5" class="body">Wallets offer user-</text>
+    <text x="762" y="147" font-size="11.5" class="body">approved advance</text>
+    <text x="762" y="164" font-size="11.5" class="body">commitments for</text>
+    <text x="762" y="181" font-size="11.5" class="body">exposed keys.</text>
 
     <!-- TRACK B BAND -->
-    <rect x="8" y="280" width="924" height="186" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
-    <rect x="22" y="292" width="224" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
-    <text x="134" y="308" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">TRACK B: NETWORK UPGRADES</text>
-    <text x="294" y="308" font-size="12.5" class="sub">Parallel tracks — reviewed and activated in either order</text>
+    <rect x="8" y="282" width="924" height="186" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
+    <rect x="22" y="294" width="224" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
+    <text x="134" y="310" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">TRACK B: NETWORK UPGRADES</text>
+    <text x="294" y="310" font-size="12.5" class="sub">Parallel tracks — reviewed and activated in either order</text>
 
     <!-- BRIDGE ARROWS: TRACK A -> TRACK B -->
-    <line x1="280" y1="218" x2="280" y2="322" stroke="var(--success)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)"/>
-    <text x="268" y="260" text-anchor="end" font-size="11" class="edge-lbl">Aligned key formats</text>
+    <line x1="281" y1="220" x2="281" y2="324" stroke="var(--success)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)"/>
+    <text x="269" y="262" text-anchor="end" font-size="11" class="edge-lbl">Aligned key formats</text>
 
-    <line x1="520" y1="218" x2="520" y2="322" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#arr-c1)"/>
-    <text x="530" y="260" text-anchor="start" font-size="11" class="edge-lbl">Format dependency (3 -&gt; 7)</text>
+    <line x1="520" y1="220" x2="520" y2="324" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#arr-c1)"/>
+    <text x="530" y="262" text-anchor="start" font-size="11" class="edge-lbl">Format dependency (3 -&gt; 7)</text>
 
-    <line x1="833" y1="218" x2="833" y2="322" stroke="var(--chart-1)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-c1)"/>
-    <text x="821" y="260" text-anchor="end" font-size="11" class="edge-lbl">Aged commits feed 7</text>
+    <line x1="834" y1="220" x2="834" y2="324" stroke="var(--chart-1)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-c1)"/>
+    <text x="822" y="262" text-anchor="end" font-size="11" class="edge-lbl">Aged commits feed 7</text>
 
     <!-- Step 6 (Left Parallel Track B1) -->
-    <rect x="22" y="326" width="414" height="126" rx="9" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="34" y="336" width="214" height="20" rx="10" fill="var(--chart-2-bg)"/>
-    <text x="141" y="350" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--chart-2-text)">TRACK B1 · INDEPENDENT (DRAFT)</text>
-    <text x="34" y="378" font-size="13.5" class="title">6. Native PQ Signatures (CHIP-2026-06)</text>
-    <text x="34" y="400" font-size="12" class="body">Adds native post-quantum and hybrid verification</text>
-    <text x="34" y="418" font-size="12" class="body">to BCH signature opcodes via an extensible registry.</text>
-    <text x="34" y="436" font-size="12" class="body">Independent of legacy migration (Steps 3–5, 7).</text>
+    <rect x="22" y="328" width="414" height="126" rx="9" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="34" y="338" width="214" height="20" rx="10" fill="var(--chart-2-bg)"/>
+    <text x="141" y="352" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--chart-2-text)">TRACK B1 · INDEPENDENT (DRAFT)</text>
+    <text x="34" y="380" font-size="13.5" class="title">6. Native PQ Signatures (CHIP-2026-06)</text>
+    <text x="34" y="402" font-size="12" class="body">Adds native post-quantum and hybrid verification</text>
+    <text x="34" y="420" font-size="12" class="body">to BCH signature opcodes via an extensible registry.</text>
+    <text x="34" y="438" font-size="12" class="body">Independent of legacy migration (Steps 3–5, 7).</text>
 
     <!-- Center Parallel Marker -->
-    <rect x="448" y="366" width="44" height="26" rx="13" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
-    <line x1="466" y1="373" x2="466" y2="385" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
-    <line x1="474" y1="373" x2="474" y2="385" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="470" y="408" text-anchor="middle" font-size="10" class="edge-lbl">EITHER</text>
-    <text x="470" y="421" text-anchor="middle" font-size="10" class="edge-lbl">ORDER</text>
+    <rect x="448" y="368" width="44" height="26" rx="13" fill="var(--card)" stroke="var(--border)" stroke-width="1.2"/>
+    <line x1="466" y1="375" x2="466" y2="387" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="474" y1="375" x2="474" y2="387" stroke="var(--foreground)" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="470" y="410" text-anchor="middle" font-size="10" class="edge-lbl">EITHER</text>
+    <text x="470" y="423" text-anchor="middle" font-size="10" class="edge-lbl">ORDER</text>
 
     <!-- Step 7 (Right Parallel Track B2) -->
-    <rect x="504" y="326" width="412" height="126" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="516" y="336" width="236" height="20" rx="10" fill="var(--chart-1-bg)"/>
-    <text x="634" y="350" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--chart-1-text)">TRACK B2 · DEPENDS ON 3 (DRAFT)</text>
-    <text x="516" y="378" font-size="13.2" class="title">7. Existing-Key Migration (CHIP-2026-12_PQKM)</text>
-    <text x="516" y="400" font-size="12" class="body">Activates proposed reveal, waiting-period, and</text>
-    <text x="516" y="418" font-size="12" class="body">migration-spend rules so dormant coins, multisigs,</text>
-    <text x="516" y="436" font-size="12" class="body">and existing contracts can transition safely.</text>
+    <rect x="504" y="328" width="412" height="126" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="516" y="338" width="236" height="20" rx="10" fill="var(--chart-1-bg)"/>
+    <text x="634" y="352" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--chart-1-text)">TRACK B2 · DEPENDS ON 3 (DRAFT)</text>
+    <text x="516" y="380" font-size="13.2" class="title">7. Existing-Key Migration (CHIP-2026-12_PQKM)</text>
+    <text x="516" y="402" font-size="12" class="body">Activates commit–reveal–delay–challenge migration</text>
+    <text x="516" y="420" font-size="12" class="body">rules so dormant coins, multisigs, and existing</text>
+    <text x="516" y="438" font-size="12" class="body">contracts transition without confiscation.</text>
 
     <!-- CONVERGENCE ARROWS: 6 + 7 -> 8 -->
-    <line x1="229" y1="452" x2="229" y2="512" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arr-c2)"/>
-    <text x="241" y="494" text-anchor="start" font-size="11" class="edge-lbl">Native PQ schemes active</text>
+    <line x1="229" y1="454" x2="229" y2="514" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arr-c2)"/>
+    <text x="241" y="496" text-anchor="start" font-size="11" class="edge-lbl">Native PQ schemes active</text>
 
-    <line x1="710" y1="452" x2="710" y2="512" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#arr-c1)"/>
-    <text x="698" y="494" text-anchor="end" font-size="11" class="edge-lbl">Migration targets native PQ schemes</text>
+    <line x1="710" y1="454" x2="710" y2="514" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#arr-c1)"/>
+    <text x="698" y="496" text-anchor="end" font-size="11" class="edge-lbl">Migration targets native PQ schemes</text>
 
     <!-- LONG-TERM GOAL BAND: STEP 8 -->
-    <rect x="8" y="516" width="924" height="114" rx="12" fill="var(--success-tint)" stroke="var(--success)" stroke-width="1.8" filter="url(#card-shadow)"/>
-    <rect x="24" y="530" width="144" height="24" rx="12" fill="var(--success-bg)" stroke="#86efac" stroke-width="1"/>
-    <text x="96" y="546" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--success-text)">8. LONG-TERM GOAL</text>
-    <text x="180" y="547" font-size="15.5" class="title">Quantum-Resistant &amp; Cryptographically Agile Bitcoin Cash</text>
-    <text x="24" y="574" font-size="12" class="body">Active users and custodians transact with native PQ or hybrid signatures; dormant funds, multisigs, and contracts</text>
-    <text x="24" y="593" font-size="12" class="body">migrate safely via aged commitments (including intermediate recovery keys). BCH gains a repeatable process to</text>
-    <text x="24" y="612" font-size="12" class="body">replace aging cryptography over time — without needing a new crisis strategy for every future transition.</text>
+    <rect x="8" y="518" width="924" height="116" rx="12" fill="var(--success-tint)" stroke="var(--success)" stroke-width="1.8" filter="url(#card-shadow)"/>
+    <rect x="24" y="532" width="144" height="24" rx="12" fill="var(--success-bg)" stroke="#86efac" stroke-width="1"/>
+    <text x="96" y="548" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--success-text)">8. LONG-TERM GOAL</text>
+    <text x="180" y="549" font-size="15" class="title">Ecosystem Adoption &amp; Long-Term Cryptographic Agility</text>
+    <text x="24" y="576" font-size="12" class="body">Wallets, exchanges, and services adopt native PQ or hybrid signatures; dormant holdings, multisigs, and contracts</text>
+    <text x="24" y="595" font-size="12" class="body">retain a permissionless recovery path via aged commitments. Bitcoin Cash maintains a repeatable process to</text>
+    <text x="24" y="614" font-size="12" class="body">replace aging cryptography over time — preserving cryptographic proof instead of trust.</text>
   </svg>
 </div>
 </body>

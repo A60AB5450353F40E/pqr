@@ -50,7 +50,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin: 0 2px 14px 2px;
+    margin: 0 2px 6px 2px;
   }
   .fig-title {
     font-size: 18px;
@@ -64,6 +64,16 @@
     font-weight: 500;
     color: var(--subtle-foreground);
     margin: 0;
+  }
+  .fig-note {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--warning-text);
+    background: var(--warning-tint);
+    border: 1px solid #fcd34d;
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin: 0 0 12px 0;
   }
   svg {
     display: block;
@@ -81,9 +91,10 @@
 <div class="canvas" id="diagram">
   <div class="fig-header">
     <p class="fig-title">How Advance Commitments Could Protect Existing Keys</p>
-    <p class="fig-sub">Illustrative example of the proposed recovery process (requires future consensus activation)</p>
+    <p class="fig-sub">Proof-of-work timestamping establishes priority without a trusted third party</p>
   </div>
-  <svg viewBox="0 0 940 622" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain-English overview of how sealed advance commitments and proposed recovery timelines work">
+  <p class="fig-note">Illustrative recovery scenario (proposed CHIP-2026-12_PQKM): assumes migration rules are active and ordinary spending with the compromised key has been restricted.</p>
+  <svg viewBox="0 0 940 622" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain-English overview of how sealed advance commitments and proposed commit-reveal-delay-challenge recovery work">
     <defs>
       <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
         <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
@@ -96,18 +107,18 @@
       </marker>
     </defs>
 
-    <!-- ==================== PANEL 1: SEALED ENVELOPE TODAY ==================== -->
+    <!-- ==================== PANEL 1: SEALED ENVELOPE IN ADVANCE ==================== -->
     <rect x="8" y="8" width="924" height="168" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
-    <rect x="22" y="20" width="338" height="24" rx="12" fill="var(--warning-bg)" stroke="#fcd34d" stroke-width="1"/>
-    <text x="191" y="36" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--warning-text)">1. PREPARE IN ADVANCE (BEFORE ANY BREAKTHROUGH)</text>
-    <text x="372" y="36" font-size="12.5" class="sub">Your original coins stay untouched and usable</text>
+    <rect x="22" y="20" width="332" height="24" rx="12" fill="var(--warning-bg)" stroke="#fcd34d" stroke-width="1"/>
+    <text x="188" y="36" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--warning-text)">1. PREPARE IN ADVANCE (BEFORE COMPROMISE)</text>
+    <text x="366" y="36" font-size="12.5" class="sub">Your original coins stay untouched and usable</text>
 
     <!-- Box A -->
     <rect x="22" y="56" width="276" height="104" rx="9" fill="var(--card)" stroke="var(--border)" stroke-width="1.3" filter="url(#card-shadow)"/>
     <text x="36" y="81" font-size="13.5" class="title">A. Prepare a Private Instruction</text>
     <text x="36" y="103" font-size="11.8" class="body">Your wallet creates a secret note naming</text>
     <text x="36" y="121" font-size="11.8" class="body">a fresh replacement key and signs it</text>
-    <text x="36" y="139" font-size="11.8" class="body">with your current key to prove control.</text>
+    <text x="36" y="139" font-size="11.8" class="body">to demonstrate prior key control.</text>
 
     <!-- Arrow A -> B -->
     <line x1="300" y1="108" x2="328" y2="108" stroke="var(--subtle-foreground)" stroke-width="1.8" marker-end="url(#arr)"/>
@@ -116,8 +127,8 @@
     <rect x="332" y="56" width="264" height="104" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.3" filter="url(#card-shadow)"/>
     <text x="346" y="81" font-size="13.5" class="title">B. Seal Into a Fingerprint</text>
     <text x="346" y="103" font-size="11.8" class="body">The instruction is hashed locally into</text>
-    <text x="346" y="121" font-size="11.8" class="body">a 32-byte digital fingerprint. Nobody</text>
-    <text x="346" y="139" font-size="11.8" class="body">can read its contents or link your key.</text>
+    <text x="346" y="121" font-size="11.8" class="body">a 32-byte digital fingerprint that does</text>
+    <text x="346" y="139" font-size="11.8" class="body">not disclose which key it protects.</text>
 
     <!-- Arrow B -> C -->
     <line x1="598" y1="108" x2="626" y2="108" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arr-ok)"/>
@@ -126,14 +137,14 @@
     <rect x="630" y="56" width="286" height="104" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
     <text x="644" y="81" font-size="13.5" class="title">C. Timestamp on Bitcoin Cash</text>
     <text x="644" y="103" font-size="11.8" class="body">A tiny on-chain output (~600 sats)</text>
-    <text x="644" y="121" font-size="11.8" class="body">permanently records today's block</text>
-    <text x="644" y="139" font-size="11.8" class="body">height. Your main balance never moves.</text>
+    <text x="644" y="121" font-size="11.8" class="body">permanently records block height H1.</text>
+    <text x="644" y="139" font-size="11.8" class="body">Your main balance never moves.</text>
 
     <!-- ==================== PANEL 2: PROPOSED RECOVERY TIMELINE ==================== -->
     <rect x="8" y="192" width="924" height="422" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
-    <rect x="22" y="204" width="430" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
-    <text x="237" y="220" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">2. PROPOSED RECOVERY TIMELINE (ONCE MIGRATION RULES ARE ACTIVE)</text>
-    <text x="464" y="220" font-size="12" class="sub">Earlier block height outranks newer claims</text>
+    <rect x="22" y="204" width="388" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
+    <text x="216" y="220" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">2. PROPOSED COMMIT–REVEAL–DELAY–CHALLENGE TIMELINE</text>
+    <text x="422" y="220" font-size="12" class="sub">Earlier block height outranks newer claims</text>
 
     <!-- Timeline Axis -->
     <line x1="48" y1="288" x2="892" y2="288" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
@@ -151,10 +162,10 @@
 
     <!-- Timeline Dots & Labels -->
     <circle cx="106" cy="288" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="106" y="266" text-anchor="middle" font-size="11" class="time-lbl">TODAY (BLOCK H1)</text>
+    <text x="106" y="266" text-anchor="middle" font-size="10.2" class="time-lbl">BEFORE COMPROMISE (H1)</text>
 
     <circle cx="288" cy="288" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="288" y="266" text-anchor="middle" font-size="11" class="time-lbl">BREAKTHROUGH (H2)</text>
+    <text x="288" y="266" text-anchor="middle" font-size="10.2" class="time-lbl">COMPROMISE (H2)</text>
 
     <circle cx="470" cy="288" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
     <text x="470" y="320" text-anchor="middle" font-size="10.2" class="sub">Claim starts wait</text>
@@ -171,7 +182,7 @@
     <text x="66" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--success-text)">OWNER</text>
     <text x="32" y="388" font-size="13" class="title">1. Seal Envelope</text>
     <text x="32" y="409" font-size="11.5" class="body">Records fingerprint</text>
-    <text x="32" y="426" font-size="11.5" class="body">at block H1 today.</text>
+    <text x="32" y="426" font-size="11.5" class="body">at block H1 in advance.</text>
     <text x="32" y="448" font-size="11.5" class="body">Coins stay untouched</text>
     <text x="32" y="465" font-size="11.5" class="body">and commitment stays</text>
     <text x="32" y="482" font-size="11.5" class="body">completely private.</text>
@@ -180,9 +191,9 @@
     <rect x="204" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="214" y="348" width="82" height="19" rx="9.5" fill="var(--danger-bg)"/>
     <text x="255" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
-    <text x="214" y="388" font-size="13" class="title">2. Key Cracked</text>
-    <text x="214" y="409" font-size="11.5" class="body">Future attacker</text>
-    <text x="214" y="426" font-size="11.5" class="body">recovers exposed key.</text>
+    <text x="214" y="388" font-size="13" class="title">2. Key Derived</text>
+    <text x="214" y="409" font-size="11.5" class="body">Future party derives</text>
+    <text x="214" y="426" font-size="11.5" class="body">an exposed key.</text>
     <text x="214" y="448" font-size="11.5" class="body">They can only publish</text>
     <text x="214" y="465" font-size="11.5" class="body">a newer envelope at</text>
     <text x="214" y="482" font-size="11.5" class="body">block H2 &gt; H1.</text>
@@ -191,7 +202,7 @@
     <rect x="386" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="396" y="348" width="82" height="19" rx="9.5" fill="var(--danger-bg)"/>
     <text x="437" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
-    <text x="396" y="388" font-size="13" class="title">3. Opens First</text>
+    <text x="396" y="388" font-size="13" class="title">3. Reveals First</text>
     <text x="396" y="409" font-size="11.5" class="body">Attacker opens H2</text>
     <text x="396" y="426" font-size="11.5" class="body">envelope first under</text>
     <text x="396" y="443" font-size="11.5" class="body">migration rules.</text>
@@ -209,11 +220,11 @@
     <text x="578" y="465" font-size="11.5" class="body">Because H1 &lt; H2, the</text>
     <text x="578" y="482" font-size="11.5" class="body">earlier record wins.</text>
 
-    <!-- Card 5: Safe Transition -->
+    <!-- Card 5: Spend With Replacement Key -->
     <rect x="750" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
     <rect x="760" y="348" width="68" height="19" rx="9.5" fill="var(--success-bg)"/>
     <text x="794" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--success-text)">OWNER</text>
-    <text x="760" y="388" font-size="13" class="title">5. Safe Spend</text>
+    <text x="760" y="388" font-size="13" class="title">5. Replacement Spend</text>
     <text x="760" y="409" font-size="11.5" class="body">Once eligible, owner</text>
     <text x="760" y="426" font-size="11.5" class="body">spends original coins</text>
     <text x="760" y="443" font-size="11.5" class="body">using the new key.</text>
@@ -221,11 +232,11 @@
     <text x="760" y="482" font-size="11.5" class="body">no longer relied on.</text>
 
     <!-- Bottom Dual Callout Bars -->
-    <!-- Left Callout: Waiting Period & Monitoring -->
+    <!-- Left Callout: No Official Q-Day Needed -->
     <rect x="22" y="520" width="442" height="78" rx="9" fill="var(--warning-tint)" stroke="#fcd34d" stroke-width="1.2"/>
-    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">Why Waiting Periods &amp; Monitoring Matter</text>
-    <text x="36" y="563" font-size="11.5" class="body">Waiting periods give dormant holders time to detect competing</text>
-    <text x="36" y="581" font-size="11.5" class="body">claims (via wallets or alert services) and open an earlier envelope.</text>
+    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">No Official "Q-Day" Needed — Monitoring Still Matters</text>
+    <text x="36" y="563" font-size="11.5" class="body">Consensus only checks which valid commitment came first. Waiting periods</text>
+    <text x="36" y="581" font-size="11.5" class="body">and alert services give holders time to detect and supersede newer claims.</text>
 
     <!-- Right Callout: Intermediate Recovery Key -->
     <rect x="476" y="520" width="442" height="78" rx="9" fill="var(--chart-2-tint)" stroke="#c4b5fd" stroke-width="1.2"/>
