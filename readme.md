@@ -6,7 +6,7 @@
         Owners: bitcoincashautist (ac-A60AB5450353F40E)
         Type: Informational
         Layers: Consensus, Applications, Wallet Standards
-        Version: 0.7 (Draft — Live Progress Tracker)
+        Version: 1.0
         Status: Draft
 
 ## Summary
@@ -736,29 +736,8 @@ roadmap.
 
 ## Changelog
 
-- **v0.7 (Draft) — 2026-12-15**
-    - Added *Preserving the Principles of Bitcoin Cash* (anchored to Satoshi
-      Nakamoto's 2008 whitepaper) and *Why Commit–Reveal–Delay–Challenge?*
-      (connecting historical commitment priority to proof-of-work timestamping
-      and pre-/post-breakthrough holder asymmetry).
-    - Upgraded endorsement scope and *Stakeholder Statements* template to
-      explicitly solicit strategic alignment around commit–reveal–delay–challenge
-      and honoring an agreed commitment format while keeping technical CHIP
-      implementations under separate review.
-    - Added *What Does This Mean for Ordinary BCH Holders?*, separated
-      readiness dimensions in the tracker (including cross-wallet vault
-      recovery), clarified legacy spending-authority restrictions under
-      *Emergency Readiness*, and expanded Step 8 to distinguish protocol
-      activation from ecosystem adoption.
-    - Simplified Step 1 exposure framing, tightened wording throughout, and
-      refined dependency arrows and qualifying labels in both diagrams.
-- **v0.6 (Draft) — 2026-12-15**
-    - Rewritten as `CHIP-2026-12_PQR` for broader ecosystem accessibility,
-      integrated May 2027's accepted 1-minute target block interval
-      (`CHIP-2025-03`), swapped Steps 6/7 for left-to-right flow, updated Step
-      2 to `rev7.0`, and simplified diagrams.
-- **v0.5 (Draft) — 2026-12-11**
-    - Initial 8-step two-track roadmap, live progress tracker, and diagrams.
+- **v1.0 — 2026-12-15**
+    - Initial public release.
 
 ## Copyright
 
