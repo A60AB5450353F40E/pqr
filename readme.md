@@ -24,13 +24,15 @@ protective steps become more valuable the earlier they begin.
 when a cryptographic breakthrough will arrive; it needs a strategy that remains
 useful regardless of when it arrives.
 
-Thanks to Bitcoin Cash's May 2025 and May 2026 virtual machine upgrades,
-developers can already build, test, and deploy post-quantum custody solutions
-using the existing network rules. This roadmap organizes ecosystem preparation
-around four complementary objectives:
+Thanks to Bitcoin Cash's May 2025 and May 2026 virtual machine upgrades—and its
+accepted May 2027 upgrade to 1-minute target block times (`CHIP-2025-03`)—BCH
+can strengthen defenses immediately while preparing future consensus upgrades
+calmly. This roadmap organizes ecosystem preparation around four complementary
+objectives:
 
 - **Reduce exposure today:** Encourage safer wallet practices that keep public
-  keys hidden whenever practical.
+  keys hidden whenever practical, reinforced by May 2027's 10x narrower
+  in-flight confirmation window.
 - **Make post-quantum custody available today:** Audit and integrate
   Script-based post-quantum vaults into widely used wallets and custody
   infrastructure.
@@ -57,20 +59,24 @@ Cryptographically Relevant Quantum Computers (CRQCs), but also as prudent
 defense against unexpected classical or AI-assisted breakthroughs in
 elliptic-curve cryptography.
 
-Bitcoin Cash holds a major strategic advantage in this transition: **its
-existing virtual machine can already verify post-quantum signatures in pure
-Script with no consensus change.**
+Bitcoin Cash enters this transition with two major structural advantages
+already deployed or locked in:
 
-This means Bitcoin Cash does not have to choose between doing nothing and
-rushing an immature algorithm into consensus:
-
-- Teams can build, audit, and operate real post-quantum vaults on mainnet today.
-- Wallets and custodians can measure real-world transaction sizes, usability,
-  and recovery workflows before permanent protocol rules are locked in.
-- Unsuccessful designs can be replaced at the application layer without a
-  network upgrade.
-- **Application-level innovation today buys time for careful consensus
-  engineering tomorrow.**
+1. **Pure-Script post-quantum vaults work on mainnet today:** Thanks to BCH's
+   May 2025 and May 2026 virtual machine upgrades, developers can already build,
+   audit, and operate post-quantum signature vaults using existing consensus
+   rules. Teams can measure real-world transaction sizes, usability, and
+   recovery workflows—and replace unsuccessful designs at the application layer
+   without a network upgrade—before locking permanent algorithms into
+   consensus. **Application-level innovation today buys time for careful
+   consensus engineering tomorrow.**
+2. **1-minute blocks activate in May 2027 (`CHIP-2025-03`):** Already accepted
+   and scheduled for May 15, 2027 mainnet activation (live on `chipnet` since
+   November 2026), [CHIP-2025-03](https://gitlab.com/0353F40E/fablous) cuts
+   BCH's target block time from 10 minutes to **1 minute**. That shrinks the
+   mempool exposure window for single-use hashed addresses tenfold, buying
+   substantial extra transition margin against first-generation quantum
+   hardware.
 
 At the same time, one aspect of legacy defense is strictly time-sensitive:
 **on-chain timestamp age cannot be backdated.** Standardizing advance
@@ -86,7 +92,7 @@ one overarching capability:
 
 | Defense | Purpose | Who Benefits | Current Status |
 | --- | --- | --- | --- |
-| Reduce exposure | Keep existing public keys hidden at rest | Ordinary wallet users and custodians | Available today |
+| Reduce exposure | Keep existing public keys hidden at rest; narrow in-flight spend window | Ordinary wallet users and custodians | Available today; strengthened by May 2027 1-min blocks |
 | Protect active holdings | Use post-quantum or hybrid signature vaults | Active users, exchanges, businesses, treasuries | Demonstrated on mainnet; audits and wallet integration needed |
 | Protect existing holdings | Prepare a recovery path for older keys and contracts | Cold storage, dormant holders, multisigs, covenants | Proposed standards and future network upgrades |
 
@@ -96,10 +102,10 @@ holdings again in the future without needing a new crisis strategy every time.
 
 ## Roadmap Overview
 
-The strategy separates immediate work requiring **no network upgrade** (Track
-A: Steps 1–5) from **two independent parallel consensus tracks** (Track B:
-Steps 6 and 7, which can be reviewed and activated in either order), converging
-on long-term cryptographic agility (Step 8).
+The strategy separates immediate work requiring **no new consensus upgrade**
+(Track A: Steps 1–5) from **two independent parallel consensus tracks** (Track
+B: Steps 6 and 7, which can be reviewed and activated in either order),
+converging on long-term cryptographic agility (Step 8).
 
 ![Bitcoin Cash Post-Quantum Readiness Roadmap](assets/pq-roadmap.png)
 
@@ -113,18 +119,18 @@ Status vocabulary used across this tracker: **Proposed** -> **Specified** ->
 
 | Step | Track | Milestone | Network Upgrade? | Status | Next Verifiable Deliverable |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Track A | Improved Wallet Practices (Single-Use Keys & Balance Splitting) | None | Available / Adoption Underway | Publish concise wallet & custodian guidance (e.g., Coinbase BCH rollout Dec 2026–Feb 2027) |
+| 1 | Track A | Improved Wallet Practices (Single-Use Keys & Balance Splitting) | None (boosted by May '27 `CHIP-2025-03`) | Available / Adoption Underway | Publish concise wallet & custodian guidance (e.g., Coinbase BCH rollout Dec 2026–Feb 2027) |
 | 2 | Track A | Script Post-Quantum Vaults & Established Wallet Support | None | Demonstrated (Mainnet); Review Needed | External security review of pinned vault spec (`rev7.0`) + BCHN / node-wallet integration design |
-| 3 | Track A | Standardize Minimal Advance Commitment Format | Opcode reservation only | Proposed | Spin off standalone commitment specification & test vectors from CHIP-2026-12_PQKM |
+| 3 | Track A | Standardize Minimal Advance Commitment Format | Opcode reservation only | Proposed | Spin off standalone commitment specification & test vectors from `CHIP-2026-12_PQKM` |
 | 4 | Track A | Standardize Reliable Long-Term Recovery | None | Proposed | Hardened HD derivation & backup spec + cross-wallet restoration tests |
 | 5 | Track A | Optional Wallet-Assisted Advance Commitments | None (P2S live) | Pending Steps 3–4 | Opt-in wallet prototype validated against Step 3–4 test vectors |
 | 6 | Track B1 | Native Post-Quantum Signatures (`CHIP-2026-06`) | Yes (consensus) | Draft CHIP | Reviewed reference implementation, benchmarks, and scheme weights |
-| 7 | Track B2 | Existing-Key Migration (`CHIP-2026-12_PQKM`) | Yes (consensus) | Draft CHIP | Formalized state machine, reference implementation, and benchmarks |
+| 7 | Track B2 | Existing-Key Migration (`CHIP-2026-12_PQKM`) | Yes (consensus) | Draft CHIP | Formalized state machine, tick-compatible windows, reference implementation, and benchmarks |
 | 8 | Goal | Long-Term Cryptographic Agility (Steps 6 + 7) | Step 7 extended to Step 6 | Target State | Unified native PQ signing and bounded multi-hop migration |
 
 ## The Eight Milestones
 
-### Track A: No Network Upgrade Required (Start Today)
+### Track A: No New Network Upgrade Required (Start Today)
 
 #### Step 1: Improve Existing Wallet Practices
 
@@ -142,14 +148,21 @@ hidden behind cryptographic hashes until an output is spent.
   each address and spreading large balances across distinct, independently
   secured addresses increases the cost of attacking substantial holdings
   (subject to normal operational, privacy, and consolidation-fee trade-offs).
-- **Recognize the limits:** Avoiding address reuse protects funds while they
-  remain at rest—assuming the public key has not been exposed elsewhere—but it
-  does not protect already-exposed keys (reused addresses, P2PK, exposed
-  multisigs/covenants). Recent resource estimates ([Khattar et al., Dec 2026](https://arxiv.org/abs/2612.13694))
-  also show that sufficiently advanced, parallelized quantum hardware could
-  eventually threaten transactions while they are waiting to confirm (note that
-  BCH's 10-minute block time is an average, not a guaranteed ceiling). Steps
-  2–8 address both gaps.
+- **10x narrower spend window coming in May 2027 (`CHIP-2025-03`):** First-generation
+  fast-clock quantum estimates ([Babbush et al., 2026](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf))
+  put single-machine `secp256k1` key recovery at roughly 9–12 minutes—right
+  inside a traditional 10-minute block interval. When [CHIP-2025-03](https://gitlab.com/0353F40E/fablous)
+  activates 1-minute target blocks on May 15, 2027, 50% of transactions will
+  confirm in under 42 seconds, 95% in under 3 minutes, and fewer than 0.1% will
+  exceed 7 minutes—meaning single-use hashed BCH addresses gain a substantially
+  wider safety margin against early quantum hardware.
+- **Recognize the limits:** Hash-at-rest protection never covers keys already
+  exposed on-chain or off-chain (reused addresses, P2PK, exposed multisigs or
+  covenants). Furthermore, newer resource estimates ([Khattar et al., Dec 2026](https://arxiv.org/abs/2612.13694))
+  show that later-generation *parallelized fleets* of quantum computers could
+  eventually compress key recovery down to ~21 seconds—fast enough to threaten
+  in-flight spends even with 1-minute blocks (which are still an average, not a
+  guaranteed ceiling). Steps 2–8 close both gaps.
 
 #### Step 2: Script Post-Quantum Vaults and Established Wallet Support
 
@@ -274,16 +287,20 @@ replacement keys, as drafted in [CHIP-2026-12_PQKM](https://bitcoincashresearch.
   independently of native PQ signature debates, initially supporting rotation
   to fresh hidden keys (`secp256k1 -> hashed secp256k1`) and extending cleanly
   to native PQ schemes once Step 6 activates.
+- **Compatible with 1-minute blocks (`CHIP-2025-03`):** Maturity floors and
+  challenge waiting periods can be expressed using `CHIP-2025-03`'s 1-second
+  *tick* abstraction so real-world waiting durations stay consistent across
+  block-time changes.
 - **Clarifying what protects what:** Publishing an *unrevealed* commitment
   establishes historical priority for future migration without restricting
   normal spending today. Actual replacement of legacy spending authority takes
   effect only after Step 7 activates and a migration reveal is confirmed (or
   when a broken scheme is explicitly deprecated).
 - **Open design questions deferred to the technical CHIP:** Exact migration
-  database accounting, anti-bloat burn parameters, waiting-period durations,
-  whether sufficiently early pre-quantum commitments should qualify for
-  shortened delays, and whether the transaction extension format should be
-  factored into a standalone companion CHIP.
+  database accounting, anti-bloat burn parameters, tick-normalized
+  waiting-period durations, whether sufficiently early pre-quantum commitments
+  should qualify for shortened delays, and whether the transaction extension
+  format should be factored into a standalone companion CHIP.
 
 ### Long-Term Objective
 
@@ -338,9 +355,9 @@ does not move or lock up your coins.**
    scheme Bitcoin Cash has activated in the meantime.
 
 > **Status:** This recovery process is a proposed consensus mechanism
-> (`CHIP-2026-12_PQKM`), not currently enforced by the Bitcoin Cash network. Exact
-> rules, monitoring tools, recovery requirements, and activation remain subject
-> to technical review and ecosystem consensus.
+> (`CHIP-2026-12_PQKM`), not currently enforced by the Bitcoin Cash network.
+> Exact rules, monitoring tools, recovery requirements, and activation remain
+> subject to technical review and ecosystem consensus.
 
 ## Decisions Needed Now vs. Later
 
@@ -372,8 +389,8 @@ progress:
 
 - Exact migration database architecture, undo semantics, and state-growth
   pricing.
-- Waiting-period durations, contention reset windows, and whether early
-  commitments receive reduced delays.
+- Tick-normalized waiting-period durations, contention reset windows, and
+  whether early commitments receive reduced delays.
 - Detached-witness / transaction extension format (and whether to factor it
   into a companion CHIP).
 - Exact native PQ signature algorithms, verification cost weights, and
@@ -431,9 +448,9 @@ different from current estimates:
 
 | Possible Future | How This Roadmap Helps |
 | --- | --- |
-| Quantum computers remain impractical for decades | Single-use key hygiene, audited vaults, and modular cryptography remain valuable without forcing premature disruption |
-| Early quantum computers are slow and target exposed keys | Single-use addresses and Script PQ vaults protect active funds while consensus migration matures calmly |
-| Quantum capabilities advance faster than expected | Audited vaults, pre-aged commitments, and reviewed reference implementations provide immediate response options |
+| Quantum computers remain impractical for decades | Single-use key hygiene, 1-minute blocks, audited vaults, and modular cryptography remain valuable without forcing premature disruption |
+| Early quantum computers are slow (~10 min) and target exposed keys | Single-use addresses plus May 2027's 1-minute blocks protect routine spends, while Script PQ vaults secure treasuries and consensus migration matures calmly |
+| Parallelized or fast quantum fleets advance sooner than expected | Audited PQ vaults, pre-aged commitments, and reviewed reference implementations provide immediate response options |
 | A classical or AI breakthrough weakens elliptic curves first | The exact same vault, native signature, and migration infrastructure applies directly |
 | An adopted PQ algorithm is later weakened | Modular vaults, an extensible signature registry, and multi-hop migration allow replacing it cleanly |
 
@@ -495,11 +512,17 @@ endorsement of any individual technical CHIP.
 
 ## References
 
+- Babbush, R., et al. (2026).
+  [Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf)
+  (Google Quantum AI).
 - Khattar, T., Zalcman, A., Ekerå, M., Babbush, R., & Gidney, C. (2026-12-08).
   [Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies](https://arxiv.org/abs/2612.13694)
   (`arXiv:2612.13694`, Google Quantum AI / KTH).
 - Coinbase (2026-12-10).
   [Coinbase's product readiness for post quantum and other cryptography updates](https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates).
+- bitcoincashautist (2025–2026).
+  [CHIP-2025-03: Faster Blocks for Bitcoin Cash](https://gitlab.com/0353F40E/fablous)
+  (Accepted — Mainnet activation May 15, 2027).
 - bitcoincashautist & mainnet_pat (2026).
   [Universal Post-Quantum Vault Architecture and SLH-DSA-SHA2-128s Verifier in Bitcoin Cash Script](https://bitcoincashresearch.org/t/universal-hybrid-post-quantum-wrapper-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745)
   (`rev7.0` specification freeze, pending external verification) and
@@ -522,20 +545,25 @@ endorsement of any individual technical CHIP.
 ## Changelog
 
 - **v0.6 (Draft) — 2026-12-15**
-    - Rewritten for broader ecosystem accessibility and strategic neutrality as
-      an independent meta-CHIP.
+    - Rewritten as `CHIP-2026-12_PQR` for broader ecosystem accessibility and
+      strategic neutrality as an independent meta-CHIP.
     - Added *Why Prepare Now — and Why Bitcoin Cash Is Well Positioned*, the
       three-defense overview, a scenario resilience matrix, *Scope and
       Non-Goals*, a measurable emergency-readiness checklist, a three-horizon
       decision boundary, and a *Stakeholder Statements* register with a
       suggested endorsement template.
+    - Integrated May 2027's accepted 1-minute target block time upgrade
+      (`CHIP-2025-03`) into BCH's structural advantages, Step 1 in-flight
+      exposure analysis, Step 7 tick-compatible waiting windows, and the
+      scenario matrix.
     - Swapped Steps 6 and 7 so Track B1 (`CHIP-2026-06`) is Step 6 (left) and
-      Track B2 (`CHIP-2026-12_PQKM`) is Step 7 (right) for clean left-to-right flow.
+      Track B2 (`CHIP-2026-12_PQKM`) is Step 7 (right) for clean left-to-right
+      flow.
     - Updated Step 2 references to `rev7.0` (spec freeze, pending external
       verification) alongside `PQVault` (`rev3.0`) and `Quantumroot` (developer
       preview); refined recovery profiles (Step 4) and aligned Step 7 with
-      `CHIP-2026-12_PQKM` v0.3 (moving early-commit fast-track options into open
-      design questions).
+      `CHIP-2026-12_PQKM` v0.3 (moving early-commit fast-track options into
+      open design questions).
     - Simplified both visual diagrams for non-technical and mobile readability.
 - **v0.5 (Draft) — 2026-12-11**
     - Initial 8-step two-track roadmap, live progress tracker, and diagrams.
