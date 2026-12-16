@@ -1,8 +1,8 @@
 # CHIP-2026-12_PQR: Bitcoin Cash Post-Quantum Readiness Roadmap
 
         Title: CHIP-2026-12_PQR: Bitcoin Cash Post-Quantum Readiness Roadmap
-        First Submission Date: 2026-12-XX
-        Last Reviewed: 2026-12-15
+        First Submission Date: 2026-12-16
+        Last Reviewed: 2026-12-16
         Owners: bitcoincashautist (ac-A60AB5450353F40E)
         Type: Informational
         Layers: Consensus, Applications, Wallet Standards
@@ -12,8 +12,8 @@
 ## Summary
 
 Bitcoin Cash (BCH) should prepare deliberately for a future in which the
-digital signatures currently securing transactions (`secp256k1`) may no longer
-be reliable.
+digital signatures based on the `secp256k1` elliptic curve may no longer be
+reliable.
 
 There is no publicly demonstrated quantum computer capable of breaking Bitcoin
 Cash's current cryptography today. However, upgrading wallets, custodial
@@ -36,7 +36,7 @@ around four complementary objectives:
 - **Reduce exposure today:** Encourage safer wallet practices that keep public
   keys hidden at rest, reinforced by May 2027's shorter target block interval.
 - **Make post-quantum custody available today:** Audit, verify cross-wallet
-  recovery for, and integrate Script-based post-quantum vaults into established
+  recovery, and integrate Script-based post-quantum vaults into established
   wallets and custody infrastructure.
 - **Prepare existing coins and contracts for future migration:** Align around a
   commit–reveal–delay–challenge migration strategy and standardize recoverable
@@ -57,6 +57,16 @@ strategy in which earlier valid commitments take priority.** It does not
 constitute advance approval of any specific technical implementation,
 transaction format, cryptographic algorithm, consensus parameter, or activation
 schedule.
+
+> **Call for stakeholder feedback:** This roadmap seeks public statements of
+> strategic alignment from node implementations, miners, exchanges, custodians,
+> wallet developers, researchers, businesses, and other Bitcoin Cash
+> participants.
+>
+> **Quick links:** [Guidance for BCH holders](#what-does-this-mean-for-ordinary-bch-holders)
+> · [Roadmap overview](#roadmap-overview) · [Live progress tracker](#live-progress-tracker)
+> · [What endorsement means](#scope-of-strategic-agreement-and-decision-horizons)
+> · [How to contribute](#how-stakeholders-can-contribute) · [Stakeholder statements](#stakeholder-statements)
 
 ## Preserving the Principles of Bitcoin Cash
 
@@ -108,6 +118,10 @@ compromised signature scheme, those restrictions should be paired with
 practical, permissionless migration and recovery mechanisms rather than
 permanently extinguishing the ability to spend affected holdings.
 
+**Additional cryptographic evidence should expand the recovery options available
+to holders, not eliminate existing recovery options for those unable to provide
+it.**
+
 These principles cannot guarantee that every original holder will retain
 control of their funds following a cryptographic breakthrough. They establish
 the objective of giving original holders the greatest practical advantage while
@@ -119,7 +133,9 @@ system.
 Bitcoin's original architecture combines two foundational capabilities:
 **digital signatures** establish cryptographic authorization, and a
 **proof-of-work distributed timestamp server** establishes the chronological
-order of events.
+order of events. Bitcoin originally used this combination to resolve competing
+transaction histories without a trusted third party. A similar principle can be
+applied to competing migration claims.
 
 A cryptographic breakthrough may weaken the exclusivity of digital
 signatures, but it does not eliminate the network's ability to establish an
@@ -147,38 +163,85 @@ durable **cryptographic and economic asymmetry** in favor of original holders:
 | Advantage | Original Key Holder | Third Party After a Breakthrough |
 | --- | --- | --- |
 | Existing private key | Already possesses it | Must independently derive it |
-| Pre-breakthrough commitment | Can create one cheaply today | Cannot create a valid one before obtaining the key |
+| Pre-breakthrough commitment | Can create one cheaply once the standard is available | Cannot create a valid one before obtaining the key |
 | Historical priority | May hold priority established years earlier | Cannot backdate a newly created commitment |
 | Post-breakthrough reaction | Can commit immediately upon reacting | Must first expend compute to recover the key |
 | Concealed public keys | Already holds wallet material | May not know the underlying public key |
+| Wallet seed provenance (where applicable) | May possess additional cryptographic secrets proving key derivation | Recovering an individual private key does not reveal the original wallet seed |
 
 Crucially, **Q-day is not necessarily a universal deadline, and consensus never
-needs to declare when Q-day occurred.** Even an original holder who did not
-prepare beforehand retains a cost and speed advantage after a breakthrough
-because they already hold their private key. Consensus never has to judge
-subjectively whether a commitment was made "before quantum computers existed";
-it only asks an objective, deterministic question: *which valid commitment came
-first?*
+needs to declare when Q-day occurred.** Even after a breakthrough, original
+holders who have not yet prepared retain a computational cost advantage: they
+already possess their private keys. Provided they act before a competing party
+establishes an earlier commitment, they may still secure migration priority.
+Consensus never has to judge subjectively whether a commitment was made "before
+quantum computers existed"; it only asks an objective, deterministic question:
+*which valid commitment came first?*
 
-**Prior work, candidate specification, and independent convergence:** This
-strategy builds on [Stewart et al. (2018)](https://eprint.iacr.org/2018/213)'s
-commit–delay–reveal transition concept, a 2023 pure-Script Bitcoin Cash
-commit–delay–reveal demonstration ([*Quantum-resistant One-time-use Lock*](https://bitcoincashresearch.org/t/quantum-resistant-one-time-use-lock/1197)),
-and the April 2026 [*Challenge-Based Transition Protocol*](https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804),
-with [CHIP-2026-12_PQKM](https://github.com/A60AB5450353F40E/pqcm) as the
-current candidate consensus solution. Independently, David Chaum's recently
-announced [Q-Proof](https://github.com/timechainimmortality/q-proof/blob/main/ANNOUNCEMENT.md)
-explores a softer, non-consensus overlay version of the same core
-idea—timestamping signed commitments to post-quantum shadow keys on-chain where
-earlier commitments carry stronger claims, while leaving uncommitted spends
-valid at consensus and merely flagged by checking wallets. This roadmap brings
-that timestamped-priority model into consensus so migration rules are enforced
-by the protocol rather than optional wallet flagging alone. Moreover, Q-Proof's
-open-source `Sign Message` and wallet-compatibility work can feed directly into
-Step 3's commitment format—and if compatible formats are supported, BTC
-commitment fingerprints could even be replayed onto Bitcoin Cash to enlarge the
-shared pool of unlinkable commitments (strengthening ecosystem-wide deterrence
-and extending consensus recovery options to pre-fork holders).
+### No Migration Deadline — Indefinite Permissionless Recovery
+
+The opportunity to migrate should remain open indefinitely. Holders should not
+be required to migrate by an arbitrary calendar date, nor should the passage of
+time alone extinguish the ability to exercise cryptographic spending authority.
+
+A holder returning years or decades after a cryptographic breakthrough should
+retain the opportunity to initiate migration of any remaining eligible
+holdings, establish commitment priority, or exercise an earlier valid
+commitment.
+
+Individual migration claims may be subject to finite waiting and challenge
+periods. These periods protect opportunities to present competing cryptographic
+evidence; they are not universal deadlines for participation in the monetary
+system. Earlier commitments may continue to protect remaining unspent holdings,
+but cannot reverse completed spends.
+
+The network cannot determine how a private key was obtained. If no earlier
+valid commitment is presented and all applicable migration requirements are
+satisfied, consensus evaluates the available cryptographic evidence without
+attempting to establish the claimant's identity or circumstances.
+
+In the case of genuinely abandoned holdings, independent recovery may
+eventually be regarded as a form of *digital salvage*, analogous to historical
+concepts of abandoned-property recovery and discussed in [Babbush et al. (2026), Section VIII.C.2](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf).
+Whether a particular recovery constitutes legitimate salvage is a matter
+outside the scope of Bitcoin Cash consensus. Neither prolonged inactivity nor
+an uncontested migration establishes legal abandonment.
+
+Bitcoin Cash should neither create special privileges for salvagers nor assume
+the authority to prevent otherwise valid cryptographic claims on the basis of
+presumed ownership.
+
+**No keys, no claim. No administrative exceptions. No expiration of the
+opportunity to prove control.**
+
+### Prior Work and Independent Convergence
+
+This strategy builds on earlier research and practical experimentation:
+
+- **2018 — Commit–Delay–Reveal:** [Stewart et al.](https://eprint.iacr.org/2018/213)
+  proposed using advance commitments and delayed disclosure to transition
+  Bitcoin holdings to quantum-resistant cryptography.
+- **2023 — Bitcoin Cash Script demonstration:** [*Quantum-resistant One-time-use Lock*](https://bitcoincashresearch.org/t/quantum-resistant-one-time-use-lock/1197)
+  demonstrated a pure-Script commit–delay–reveal construction using existing
+  Bitcoin Cash smart-contract capabilities.
+- **April 2026 — Challenge-based migration:** [*Quantum-Resistant Bitcoin Cash: A Challenge-Based Transition Protocol*](https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804)
+  extended the concept with a challenge period during which earlier commitments
+  can supersede later competing claims.
+- **December 2026 — Candidate consensus specification:** [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
+  develops this strategy into a proposed consensus-level key migration
+  mechanism with signature-authenticated advance commitments.
+
+Independently, David Chaum's [Q-Proof](https://github.com/timechainimmortality/q-proof)
+explores a related approach for Bitcoin (BTC), timestamping commitments to
+post-quantum shadow keys without modifying network consensus. Participating
+wallets check additional cryptographic evidence and flag spends lacking the
+corresponding shadow signature under a voluntary standing convention (where
+multiple valid commitments settled before a receiver's chosen Q-Day are treated
+equally). Both approaches recognize the value of establishing timestamped
+cryptographic evidence in advance; this roadmap proposes bringing deterministic
+priority for earlier valid commitments into consensus so migration enforcement
+does not depend on optional wallet flagging or agreeing on an official Q-Day
+cutoff.
 
 ## Why Prepare Now — and Why Bitcoin Cash Is Well Positioned
 
@@ -186,6 +249,15 @@ Across the digital-asset industry, custodians, wallet developers, and protocol
 teams are accelerating cryptographic readiness—both for future
 Cryptographically Relevant Quantum Computers (CRQCs) and as prudent defense
 against unexpected classical cryptanalytic advances.
+
+This preparation is increasingly reflected in institutional funding and
+operational decisions. In July 2026, nine financial institutions and Bitcoin
+companies—including BlackRock, Fidelity Digital Assets, Coinbase, Block,
+Blockstream, and Strategy—launched the
+[Bitcoin Security Consortium](https://www.strategy.com/press/leading-financial-institutions-bitcoin-companies-launch-the-bitcoin-security-consortium_07-23-2026),
+backed by aggregate pledges of **USD 15 million over three years** toward
+Bitcoin's long-term security, including post-quantum research, with members
+independently directing funding without directing protocol development.
 
 Bitcoin Cash enters this transition with major structural advantages already
 deployed or accepted for activation:
@@ -265,7 +337,7 @@ converging on ecosystem adoption and long-term cryptographic agility (Step 8).
 
 ## Live Progress Tracker
 
-*Last reviewed: 2026-12-15.*
+*Last reviewed: 2026-12-16.*
 
 Rather than collapsing progress into a single label, this tracker separates
 **implementation**, **independent review**, and **deployment / next
@@ -276,11 +348,11 @@ deliverable**:
 | 1 | Improved Wallet Practices (Single-Use Keys & Balance Splitting) | Available (boosted by accepted May '27 `CHIP-2025-03`) | Established practice | Adoption underway (e.g., Coinbase BCH rollout Dec 2026–Feb 2027); publish concise wallet & custodian guidance |
 | 2a | Script PQ Vault Contracts (`rev7.0`, `PQVault`, `Quantumroot`) | Mainnet demonstrations (`rev7.0` frozen; `PQVault` `rev3.0` live; `Quantumroot` preview) | External audit pending | Independent audit of pinned vault spec + cross-wallet recovery demo across two independent implementations |
 | 2b | Established Wallet & Full-Node Vault Support | Proposed | Pending | Maintainer-reviewed integration design for BCHN and peer custody software |
-| 3 | Minimal Advance Commitment Standard | Proposed | Pending | Spin off standalone commitment spec & test vectors from candidate `CHIP-2026-12_PQKM` + stakeholder sign-off in principle |
+| 3 | Minimal Advance Commitment Standard | Proposed | Pending | Spin off standalone commitment spec & test vectors from candidate `CHIP-2026-12_PQM` + stakeholder sign-off in principle |
 | 4 | Reliable Long-Term Recovery Standard | Proposed | Pending | Hardened HD derivation & encrypted backup spec + cross-wallet restoration tests |
 | 5 | Optional Wallet-Assisted Advance Commitments | Pending Steps 3–4 (`P2S` live today) | Pending | Opt-in wallet prototype validated against Step 3–4 vectors and restoration tests |
 | 6 | Native Post-Quantum Signatures (`CHIP-2026-06`) | Draft CHIP | Ongoing discussion | Reviewed reference implementation, benchmarks, and verification weights |
-| 7 | Existing-Key Migration (candidate: `CHIP-2026-12_PQKM`) | Draft CHIP | Ongoing discussion | Formalized state machine, tick-normalized windows, reference implementation, and benchmarks |
+| 7 | Existing-Key Migration (candidate: `CHIP-2026-12_PQM`) | Draft CHIP | Ongoing discussion | Formalized state machine, tick-normalized windows, reference implementation, and benchmarks |
 | 8 | Ecosystem Adoption & Long-Term Cryptographic Agility | Target state | Pending | Broad wallet, exchange, hardware, and contract adoption across Steps 6 + 7 |
 
 ## The Eight Milestones
@@ -300,7 +372,7 @@ hidden behind cryptographic hashes until an output is spent.
   off-chain disclosure), and spreading large balances across distinct keys
   reduces the attractiveness of individual targets (subject to normal
   operational, privacy, and consolidation-fee trade-offs).
-- **Industry-wide baseline:** Major custodians are already deploying single-use
+- **Emerging industry baseline:** Major custodians are already deploying single-use
   key architectures—for example, [Coinbase announced](https://www.coinbase.com/blog/coinbases-product-readiness-for-post-quantum-and-other-cryptography-updates)
   on December 10, 2026 that it is migrating UTXO cold storage, including **BCH
   starting December 14, 2026**, toward single-use keys by February 28, 2027
@@ -336,9 +408,9 @@ upgrade to begin testing and adopting post-quantum custody.
 | [Quantumroot](https://blog.bitjson.com/quantumroot/) | Alternative CashToken-delegated LM-OTS vault with cross-address aggregation | Unreviewed developer preview (Jul 2025) |
 | Established wallet & node integration | Turnkey custody inside widely trusted software (starting with BCHN) | Proposed (top Track A priority) |
 
-Modular Script wrappers also allow evaluating future audited schemes (such as
-LMS, FN-DSA, or [SHRINCS](https://github.com/SHRINCS/shrincs-bip)) without
-changing consensus rules.
+Modular Script wrappers also allow evaluating additional signature schemes
+(such as LMS, FN-DSA, or [SHRINCS](https://github.com/SHRINCS/shrincs-bip)),
+subject to appropriate security review, without changing consensus rules.
 
 **Two key credibility milestones for Step 2:**
 
@@ -361,9 +433,9 @@ air-gapped backups, tax-sensitive holdings, multisigs, and immutable contracts
 with exposed keys need a way to prepare without moving coins today.
 
 Bitcoin Cash's existing bare Pay-to-Script (P2S) rules ([CHIP-2024-12](https://bitcoincashresearch.org/t/chip-2024-12-p2s-pay-to-script/1451))
-already allow placing a compact 34-byte sealed commitment on-chain. Initial
-standardization requires agreement on two items (to be spun off from
-candidate solution [CHIP-2026-12_PQKM](https://github.com/A60AB5450353F40E/pqcm)
+already allow placing a compact 32-byte commitment in a 34-byte locking script
+on-chain. Initial standardization requires agreement on two items (to be spun
+off from candidate solution [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
 into a short dedicated specification):
 
 1. **Social commitment before cryptographic commitment:** Before encouraging
@@ -376,10 +448,15 @@ into a short dedicated specification):
 2. **Minimal commitment format:** Coordinate one reserved disabled opcode byte
    (`OP_CRYPTOCOMMIT`) and a compact commitment template linking an exposed key
    to the SHA-256 hash of a fresh intermediate recovery key (plus hardware
-   wallet signing modes validated against real devices). Design work from
-   projects like [Q-Proof](https://github.com/timechainimmortality/q-proof)
-   (including `Sign Message` compatibility and cross-chain commitment replay
-   from BTC) can be evaluated here to maximize wallet reach and commitment-pool size.
+   wallet signing modes validated against real devices).
+
+**Cross-chain interoperability opportunity:** Related projects such as David
+Chaum's [Q-Proof](https://github.com/timechainimmortality/q-proof) provide
+useful open-source work on `Sign Message` and hardware-wallet compatibility.
+Compatible commitment formats and optional re-anchoring of commitments across
+BTC and BCH—particularly for holders of pre-fork keys—should be investigated to
+broaden participation, subject to explicit user authorization, independent
+security review, and preservation of Bitcoin Cash's consensus independence.
 
 Using a fresh, confidential `secp256k1` intermediate recovery key ("staging
 key") means **no agreement on post-quantum algorithms is required today**.
@@ -392,8 +469,8 @@ An advance commitment is only useful if its owner can recover it years or
 decades later—after replacing a device, migrating wallet software, or executing
 an inheritance plan.
 
-Developed directly alongside Step 3, wallet and hardware-signer developers
-should standardize:
+In parallel with Step 3, wallet and hardware-signer developers should
+standardize:
 
 - A dedicated **hardened BIP-32 derivation namespace** (coordinating with
   `m/20561'` conventions) for commitment secrets and confidential intermediate
@@ -421,9 +498,9 @@ wallets can offer opt-in advance commitments:
   on-chain commitment (~600 satoshis, funded from unrelated change) without
   moving the protected balance.
 
-Over time, a growing pool of unlinkable commitments builds verifiable
-pre-quantum history and potential ecosystem-wide deterrence against attacking
-exposed keys.
+Over time, a growing pool of commitments designed to conceal which keys they
+protect establishes verifiable commitment history and potential ecosystem-wide
+deterrence against attacking exposed keys.
 
 ### Track B: Parallel Network Upgrades (Either Order)
 
@@ -441,7 +518,7 @@ extensible scheme registry.
 | --- | --- |
 | Available today with no network upgrade | Requires a consensus upgrade |
 | Ideal for rapid experimentation and custom custody policies | Standardized verification for ordinary wallets and contracts |
-| Higher Script execution overhead | Lower verification overhead and simpler interoperability |
+| Higher Script execution overhead | Potentially lower verification overhead and simpler interoperability |
 | Custom contract templates per wallet | Intended to support common wallet and contract signature operations |
 
 Because Step 2's `rev7.0` vault architecture aligns its public-key tagging with
@@ -450,9 +527,9 @@ cleanly once activated while reusing familiar key-management workflows.
 
 #### Step 7 (Track B2 — Depends on Step 3): Existing-Key Migration
 
-Activates consensus rules to recognize advance commitments, enforce waiting
-(challenge) periods, and allow spending existing coins and contracts under
-replacement keys—with [CHIP-2026-12_PQKM](https://github.com/A60AB5450353F40E/pqcm)
+Would activate consensus rules to recognize advance commitments, enforce
+waiting (challenge) periods, and allow spending existing coins and contracts
+under replacement keys—with [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
 as the current candidate consensus solution.
 
 - **Decoupled from PQ algorithm selection:** Can be reviewed and shipped
@@ -466,14 +543,37 @@ as the current candidate consensus solution.
   ordering.
 - **Clarifying what protects what:** Publishing an *unrevealed* commitment
   establishes historical priority for future migration without preventing
-  ordinary spending today. Actual replacement of legacy spending authority
-  takes effect only after Step 7 activates and a migration reveal is confirmed
-  (or when a compromised scheme is separately restricted).
+  ordinary spending today. Once migration rules activate, a confirmed reveal
+  can replace the original key's spending authority, subject to the applicable
+  waiting periods. Separately restricting a compromised signature scheme may
+  prevent ordinary legacy spends, but does not itself establish a replacement
+  key.
 - **Technical details subject to independent CHIP review:** Exact migration
   database accounting, state-growth pricing, tick-normalized waiting-period
   durations, whether early commitments receive any reduced delay, and whether
   the transaction extension format should be factored into a standalone
   companion CHIP.
+
+**Additional opportunity — Accelerated migration via zero-knowledge proofs of
+wallet seed provenance:** Many modern wallets derive their keys from a common
+HD wallet seed. Even if a quantum computer derives an individual `secp256k1`
+private key from its public key, it does not thereby recover the underlying
+wallet seed. Recent research—including
+[Osuntokun's zk-STARK demonstration (2026)](https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI)
+and [Botta et al., ZKPoSP (2026)](https://eprint.iacr.org/2026/1508)—shows how
+holders can prove knowledge of the secrets underlying their wallet's key
+derivation *without revealing those secrets*.
+
+Bitcoin Cash should evaluate whether such proofs could qualify eligible
+migration claims for accelerated processing or reduced waiting periods,
+including for holders who did not prepare advance commitments before a
+breakthrough. Seed-provenance proofs would complement, not replace,
+commit–reveal–delay–challenge: holders of independently generated keys, legacy
+wallets, paper wallets, and other non-HD setups must retain a permissionless
+migration path. Any acceleration mechanism must preserve earlier-commitment
+priority and undergo separate technical review of its cryptographic
+assumptions, privacy, verification costs, and interaction with competing claims;
+it is not a prerequisite for Steps 3–7.
 
 ### Long-Term Objective
 
@@ -525,7 +625,9 @@ does not move or lock up your coins.**
    initiated), opening an envelope registers the replacement instruction and
    starts a multi-month waiting period. Even if an attacker opens a competing
    claim first, wallets or alert services can notify you during the waiting
-   period; opening your earlier envelope automatically supersedes theirs.
+   period; opening your earlier envelope automatically supersedes theirs. An
+   earlier commitment can protect holdings that remain unspent, but it cannot
+   reverse a migration spend that has already been completed.
 4. **Spend using the replacement key:** Once the waiting period completes, your
    original coins can be spent using the replacement key rather than relying on
    the compromised key. If your early envelope targeted a confidential
@@ -533,7 +635,7 @@ does not move or lock up your coins.**
    Cash has activated in the meantime.
 
 > **Status:** This recovery process is a proposed consensus mechanism
-> (candidate specification: `CHIP-2026-12_PQKM`), not currently enforced by the
+> (candidate specification: `CHIP-2026-12_PQM`), not currently enforced by the
 > Bitcoin Cash network. Exact rules, monitoring tools, recovery requirements,
 > and activation remain subject to technical review and ecosystem consensus.
 
@@ -548,14 +650,17 @@ stakeholders to:
 | Improve existing wallet security practices (single-use keys) | Yes |
 | Audit and integrate Script PQ vaults into established custody software | Yes |
 | Preserve permissionless cryptographic authorization ("not your keys, not your coins") | Yes |
-| Reject protocol-directed confiscation, freezing, or permanent destruction of coins | Yes |
+| Reject protocol-directed confiscation, permanent freezing, or destruction of existing holdings on the assumption of abandonment | Yes |
+| Preserve indefinite permissionless migration eligibility for remaining holdings, without a universal migration deadline | Yes |
+| Apply the same objective cryptographic requirements regardless of a claimant's identity or presumed circumstances | Yes |
 | Adopt commit–reveal–delay–challenge with earlier-commitment priority for existing keys | Yes |
 | Establish interoperable commitment and recovery standards ahead of migration | Yes |
 | Recognize an agreed, finalized commitment format in future migration rules | Yes, in principle |
 | Develop native post-quantum signature support | Yes |
-| Specific `CHIP-2026-12_PQKM` database, burn, or transaction extension design | Separate technical review |
+| Specific `CHIP-2026-12_PQM` database, burn, or transaction extension design | Separate technical review |
 | Specific PQ algorithms and verification weights in `CHIP-2026-06` | Separate technical review |
 | Exact waiting-period durations, reset windows, or early-commit delay rules | Separate technical review |
+| Optional accelerated migration using zero-knowledge proofs of wallet seed provenance | Separate technical review |
 | Conditions for restricting compromised signature schemes and activation dates | Separate consensus decision |
 
 ### Three Decision Horizons
@@ -564,7 +669,7 @@ stakeholders to:
    address practices (Step 1); independently audit pinned Script PQ vault
    contracts, demonstrate cross-wallet recovery, and design BCHN / established
    wallet integrations (Step 2); continue independent research, implementation,
-   and benchmarking for `CHIP-2026-06` and `CHIP-2026-12_PQKM` (Steps 6–7).
+   and benchmarking for `CHIP-2026-06` and `CHIP-2026-12_PQM` (Steps 6–7).
 2. **Decisions Needed Before Wallet Commitment Rollout (Steps 3–5):** Broad
    stakeholder support in principle for honoring the finalized commitment
    format; standardized commitment serialization, reserved disabled opcode
@@ -573,7 +678,8 @@ stakeholders to:
    tests and published vectors; clear user-facing disclosures.
 3. **Decisions That Can Be Deferred to Consensus Upgrades (Steps 6–8):** Exact
    migration database design, undo semantics, and state-growth pricing;
-   tick-normalized waiting periods and contention reset windows; transaction
+   tick-normalized waiting periods and contention reset windows; optional
+   acceleration through additional cryptographic proofs; transaction
    extension architecture (including potential companion-CHIP extraction);
    exact native PQ schemes, weights, and Track B1/B2 activation order; and
    conditions for restricting standalone `secp256k1` spending.
@@ -645,8 +751,8 @@ different from current estimates:
 | Possible Future | How This Roadmap Helps |
 | --- | --- |
 | Quantum computers remain impractical for decades | Single-use key hygiene, 1-minute blocks, audited vaults, and modular cryptography remain valuable without forcing premature disruption |
-| Early quantum computers are slow (~10 min) and target exposed keys | Single-use addresses plus May 2027's 1-minute target interval protect routine spends, while Script PQ vaults secure treasuries and consensus migration matures calmly |
-| Fast or parallelized quantum architectures advance sooner than expected | Audited PQ vaults, pre-aged commitments, and reviewed reference implementations provide immediate response options |
+| Early quantum computers are slow (~10 min) and target exposed keys | Single-use addresses plus May 2027's 1-minute target interval reduce exposure during routine spends, while Script PQ vaults secure treasuries and consensus migration matures calmly |
+| Fast or parallelized quantum architectures advance sooner than expected | Audited PQ vaults, pre-aged commitments, and reviewed reference implementations provide additional response options, subject to activation |
 | An unexpected classical cryptanalytic breakthrough weakens elliptic curves first | Much of the same vault, native signature, and migration infrastructure remains applicable |
 | An adopted PQ algorithm is later weakened | Modular vaults, an extensible signature registry, and multi-hop migration support replacing it cleanly |
 
@@ -676,7 +782,10 @@ This roadmap is **informational**. It does **not**:
 - Select a permanent post-quantum signature algorithm.
 - Approve a specific key-migration database or transaction extension format.
 - Set a date for restricting or retiring `secp256k1`.
-- Authorize freezing, seizing, burning, or redistributing user funds.
+- Authorize the permanent freezing, confiscation, destruction, or
+  administrative redistribution of existing holdings (note that voluntary
+  anti-bloat fees or burns for creating new consensus state are distinct from
+  involuntary destruction of existing holdings).
 - Commit any stakeholder to an emergency hard fork.
 
 Every consensus proposal referenced in this document remains subject to Bitcoin
@@ -687,9 +796,18 @@ evaluation process.
 
 Organizations, node teams, wallet maintainers, exchanges, miners, and
 independent researchers are invited to publish statements regarding this
-roadmap.
+roadmap. Because this document is also a live progress tracker, statements are
+recorded against the specific roadmap version reviewed.
 
-*Suggested strategic alignment statement:*
+*Short-form strategic alignment statement:*
+
+> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.0), including
+> proactive post-quantum preparation and permissionless
+> commit–reveal–delay–challenge migration with priority for earlier valid
+> commitments, subject to independent review of individual technical
+> specifications."
+
+*Comprehensive strategic alignment statement:*
 
 > "We support proactive preparation of the Bitcoin Cash ecosystem for future
 > cryptographic threats, while preserving its fundamental properties as a
@@ -712,17 +830,24 @@ roadmap.
 > recover control of their funds, without protocol-directed confiscation,
 > permanent destruction, or administrative reassignment of existing holdings.
 >
+> We support keeping permissionless migration and recovery opportunities open
+> indefinitely, without universal migration deadlines or administrative
+> determinations of abandonment. We recognize that the network must evaluate
+> cryptographic evidence according to objective rules, rather than attempting
+> to determine how a claimant obtained their keys or whether they are legally
+> entitled to the underlying property.
+>
 > This statement expresses strategic alignment. It does not constitute advance
 > approval of any specific consensus implementation, cryptographic algorithm,
 > migration parameter, or activation schedule."
 
-| Stakeholder Group | Status | Planned Focus / Contribution | Published Statement |
-| --- | --- | --- | --- |
-| Node implementations | Seeking feedback | Vault integration, opcode coordination, Track B review | *Pending* |
-| Wallet & hardware teams | Seeking feedback | Single-use keys, vault interop, Steps 3–4 recovery testing | *Pending* |
-| Exchanges & custodians | Seeking feedback | Single-use migration, custody requirements | *Pending* |
-| Mining pools | Seeking feedback | Operational & emergency-readiness feedback | *Pending* |
-| Security researchers | Seeking feedback | Contract review, audit scoping, CHIP critique | *Pending* |
+| Stakeholder Group | Version Reviewed | Status | Planned Focus / Contribution | Published Statement |
+| --- | --- | --- | --- | --- |
+| Node implementations | — | Seeking feedback | Vault integration, opcode coordination, Track B review | *Pending* |
+| Wallet & hardware teams | — | Seeking feedback | Single-use keys, vault interop, Steps 3–4 recovery testing | *Pending* |
+| Exchanges & custodians | — | Seeking feedback | Single-use migration, custody requirements | *Pending* |
+| Mining pools | — | Seeking feedback | Operational & emergency-readiness feedback | *Pending* |
+| Security researchers | — | Seeking feedback | Contract review, audit scoping, CHIP critique | *Pending* |
 
 ## References
 
@@ -737,6 +862,16 @@ roadmap.
 - Babbush, R., et al. (2026-03-30).
   [Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations](https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf)
   (Google Quantum AI).
+- Osuntokun, O. (2026-04-08).
+  [Post-Quantum BIP-86 Recovery via zk-STARK Proof of BIP-32 Seed Knowledge](https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI)
+  (Bitcoin Development Mailing List; proof-of-concept implementation).
+- Botta, V., Pospieszalski, M., Ragnoli, E., & Ranvier, J. (2026).
+  [ZKPoSP: Post-Quantum Zero-Knowledge Proofs for Hierarchical Deterministic Wallets](https://eprint.iacr.org/2026/1508)
+  (`IACR ePrint 2026/1508`).
+- Strategy (2026-07-23).
+  [Leading Financial Institutions & Bitcoin Companies Launch the Bitcoin Security Consortium](https://www.strategy.com/press/leading-financial-institutions-bitcoin-companies-launch-the-bitcoin-security-consortium_07-23-2026)
+  (Institutional funding initiative for Bitcoin's long-term security,
+  including post-quantum cryptography).
 - Khattar, T., Zalcman, A., Ekerå, M., Babbush, R., & Gidney, C. (2026-12-08).
   [Quantum attacks on elliptic curve cryptography within the block times of most cryptocurrencies](https://arxiv.org/abs/2612.13694)
   (`arXiv:2612.13694`, Google Quantum AI / KTH).
@@ -766,14 +901,14 @@ roadmap.
   [CHIP-2026-06: Post-Quantum and Hybrid Signatures](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864)
   (Draft).
 - bitcoincashautist (2026).
-  [CHIP-2026-12_PQKM: Post-Quantum Key Migration (PQKM) for Bitcoin Cash](https://github.com/A60AB5450353F40E/pqcm)
+  [CHIP-2026-12_PQM: Post-Quantum Key Migration for Bitcoin Cash](https://github.com/A60AB5450353F40E/pqcm)
   (Draft candidate solution; [discussion thread](https://bitcoincashresearch.org/t/chip-2026-12-post-quantum-key-migration-pqkm-for-bitcoin-cash-bch/2732)).
 - conduition, Heilman, E., Nick, J., et al. (2026).
   [SHRINCS: Shrunken SPHINCS Draft BIP](https://github.com/SHRINCS/shrincs-bip).
 
 ## Changelog
 
-- **v1.0 — 2026-12-15**
+- **v1.0 — 2026-12-16**
     - Initial public release.
 
 ## Copyright

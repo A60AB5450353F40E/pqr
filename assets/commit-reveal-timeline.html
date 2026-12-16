@@ -93,7 +93,7 @@
     <p class="fig-title">How Advance Commitments Could Protect Existing Keys</p>
     <p class="fig-sub">Proof-of-work timestamping establishes priority without a trusted third party</p>
   </div>
-  <p class="fig-note">Illustrative recovery scenario (proposed CHIP-2026-12_PQKM): assumes migration rules are active and ordinary spending with the compromised key has been restricted.</p>
+  <p class="fig-note">Illustrative recovery scenario (candidate CHIP-2026-12_PQM): assumes migration rules are active and ordinary spending with the compromised key has been restricted.</p>
   <svg viewBox="0 0 940 622" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain-English overview of how sealed advance commitments and proposed commit-reveal-delay-challenge recovery work">
     <defs>
       <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
@@ -151,7 +151,7 @@
 
     <!-- Waiting Period Highlight Span -->
     <rect x="470" y="276" width="364" height="24" rx="12" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.2"/>
-    <text x="652" y="266" text-anchor="middle" font-size="10.8" class="badge-txt" fill="var(--warning-text)">WAITING / CHALLENGE PERIOD (PROPOSED: 3–36 MONTHS)</text>
+    <text x="652" y="266" text-anchor="middle" font-size="10.2" class="badge-txt" fill="var(--warning-text)">PROPOSED WAITING PERIOD (ILLUSTRATIVE: 3–36 MONTHS; SUBJECT TO REVIEW)</text>
 
     <!-- Vertical Connectors -->
     <line x1="106" y1="298" x2="106" y2="336" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
@@ -171,7 +171,7 @@
     <text x="470" y="320" text-anchor="middle" font-size="10.2" class="sub">Claim starts wait</text>
 
     <circle cx="652" cy="288" r="8" fill="var(--chart-1)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="652" y="320" text-anchor="middle" font-size="10.2" class="sub">Earlier H1 wins</text>
+    <text x="652" y="320" text-anchor="middle" font-size="10.2" class="sub">Earlier commit wins</text>
 
     <circle cx="834" cy="288" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
     <text x="834" y="320" text-anchor="middle" font-size="10.2" class="sub">Wait completes</text>
@@ -184,16 +184,16 @@
     <text x="32" y="409" font-size="11.5" class="body">Records fingerprint</text>
     <text x="32" y="426" font-size="11.5" class="body">at block H1 in advance.</text>
     <text x="32" y="448" font-size="11.5" class="body">Coins stay untouched</text>
-    <text x="32" y="465" font-size="11.5" class="body">and commitment stays</text>
-    <text x="32" y="482" font-size="11.5" class="body">completely private.</text>
+    <text x="32" y="465" font-size="11.5" class="body">while protected key</text>
+    <text x="32" y="482" font-size="11.5" class="body">remains concealed.</text>
 
     <!-- Card 2: Key Compromised -->
     <rect x="204" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
     <rect x="214" y="348" width="82" height="19" rx="9.5" fill="var(--danger-bg)"/>
     <text x="255" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
     <text x="214" y="388" font-size="13" class="title">2. Key Derived</text>
-    <text x="214" y="409" font-size="11.5" class="body">Future party derives</text>
-    <text x="214" y="426" font-size="11.5" class="body">an exposed key.</text>
+    <text x="214" y="409" font-size="11.5" class="body">Derives a private key</text>
+    <text x="214" y="426" font-size="11.5" class="body">from a public key.</text>
     <text x="214" y="448" font-size="11.5" class="body">They can only publish</text>
     <text x="214" y="465" font-size="11.5" class="body">a newer envelope at</text>
     <text x="214" y="482" font-size="11.5" class="body">block H2 &gt; H1.</text>
@@ -206,8 +206,8 @@
     <text x="396" y="409" font-size="11.5" class="body">Attacker opens H2</text>
     <text x="396" y="426" font-size="11.5" class="body">envelope first under</text>
     <text x="396" y="443" font-size="11.5" class="body">migration rules.</text>
-    <text x="396" y="465" font-size="11.5" class="body">Funds cannot move</text>
-    <text x="396" y="482" font-size="11.5" class="body">during the wait.</text>
+    <text x="396" y="465" font-size="11.5" class="body">Migration spend must</text>
+    <text x="396" y="482" font-size="11.5" class="body">wait out the period.</text>
 
     <!-- Card 4: Owner Supersedes -->
     <rect x="568" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" filter="url(#card-shadow)"/>
@@ -232,9 +232,9 @@
     <text x="760" y="482" font-size="11.5" class="body">no longer relied on.</text>
 
     <!-- Bottom Dual Callout Bars -->
-    <!-- Left Callout: No Official Q-Day Needed -->
+    <!-- Left Callout: No Q-Day Cutoff Needed -->
     <rect x="22" y="520" width="442" height="78" rx="9" fill="var(--warning-tint)" stroke="#fcd34d" stroke-width="1.2"/>
-    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">No Official "Q-Day" Needed — Monitoring Still Matters</text>
+    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">No Q-Day Cutoff Needed — Monitoring Still Matters</text>
     <text x="36" y="563" font-size="11.5" class="body">Consensus only checks which valid commitment came first. Waiting periods</text>
     <text x="36" y="581" font-size="11.5" class="body">and alert services give holders time to detect and supersede newer claims.</text>
 
