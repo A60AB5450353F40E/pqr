@@ -841,13 +841,21 @@ recorded against the specific roadmap version reviewed.
 > approval of any specific consensus implementation, cryptographic algorithm,
 > migration parameter, or activation schedule."
 
-| Stakeholder Group | Version Reviewed | Status | Planned Focus / Contribution | Published Statement |
+### Published Statements
+
+| Stakeholder | Category | Version Reviewed | Date | Statement |
 | --- | --- | --- | --- | --- |
-| Node implementations | — | Seeking feedback | Vault integration, opcode coordination, Track B review | *Pending* |
-| Wallet & hardware teams | — | Seeking feedback | Single-use keys, vault interop, Steps 3–4 recovery testing | *Pending* |
-| Exchanges & custodians | — | Seeking feedback | Single-use migration, custody requirements | *Pending* |
-| Mining pools | — | Seeking feedback | Operational & emergency-readiness feedback | *Pending* |
-| Security researchers | — | Seeking feedback | Contract review, audit scoping, CHIP critique | *Pending* |
+| [Selene Wallet](https://selene.cash/) ([BitcoinCashPodcast](https://bitcoincashresearch.org/u/bitcoincashpodcast)) | Wallet | v1.0 | 2026-12-16 | [BCR post #2](https://bitcoincashresearch.org/t/chip-2026-12-pqr-bitcoin-cash-post-quantum-readiness-roadmap/2823/2) |
+
+### Seeking Feedback Across Ecosystem Groups
+
+| Stakeholder Group | Status | Target Focus / Contribution |
+| --- | --- | --- |
+| Node implementations | Seeking feedback | Vault integration, opcode coordination, Track B review |
+| Wallet & hardware teams | Seeking feedback (1 signed) | Single-use keys, vault interop, Steps 3–4 recovery testing |
+| Exchanges & custodians | Seeking feedback | Single-use migration, custody requirements |
+| Mining pools | Seeking feedback | Operational & emergency-readiness feedback |
+| Security researchers | Seeking feedback | Contract review, audit scoping, CHIP critique |
 
 ## References
 
