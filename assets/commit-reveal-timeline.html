@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Commit-Reveal-Delay-Challenge Lifecycle</title>
+<title>How Advance Commitments Could Protect Existing Keys</title>
 <style>
   :root {
     --bg: #ffffff;
     --band: #f8fafc;
     --card: #ffffff;
     --border: #cbd5e1;
-    --border-soft: #e2e8f0;
     --foreground: #0f172a;
     --muted-foreground: #475569;
     --subtle-foreground: #64748b;
@@ -20,13 +19,10 @@
     --warning: #d97706;
     --warning-bg: #fef3c7;
     --warning-text: #92400e;
+    --warning-tint: #fffbeb;
     --danger: #dc2626;
     --danger-bg: #fee2e2;
     --danger-text: #991b1b;
-    --fast: #0891b2;
-    --fast-tint: #ecfeff;
-    --fast-border: #67e8f9;
-    --fast-text: #155e75;
     --chart-1: #2563eb;
     --chart-1-bg: #dbeafe;
     --chart-1-text: #1e40af;
@@ -35,7 +31,6 @@
     --chart-2-text: #5b21b6;
     --chart-2-tint: #f5f3ff;
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
   html, body {
@@ -55,10 +50,10 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    margin: 0 2px 14px 2px;
+    margin: 0 2px 6px 2px;
   }
   .fig-title {
-    font-size: 16.5px;
+    font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.015em;
     color: var(--foreground);
@@ -70,6 +65,16 @@
     color: var(--subtle-foreground);
     margin: 0;
   }
+  .fig-note {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--warning-text);
+    background: var(--warning-tint);
+    border: 1px solid #fcd34d;
+    border-radius: 7px;
+    padding: 6px 10px;
+    margin: 0 0 12px 0;
+  }
   svg {
     display: block;
     width: 940px;
@@ -78,19 +83,18 @@
   .title { font-family: var(--font-sans); font-weight: 700; fill: var(--foreground); }
   .sub { font-family: var(--font-sans); font-weight: 500; fill: var(--muted-foreground); }
   .body { font-family: var(--font-sans); font-weight: 400; fill: var(--muted-foreground); }
-  .mono { font-family: var(--font-mono); font-weight: 600; fill: var(--foreground); }
   .badge-txt { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.03em; }
   .time-lbl { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.02em; fill: var(--foreground); }
-  .fast-lbl { font-family: var(--font-sans); font-weight: 700; fill: var(--fast-text); }
 </style>
 </head>
 <body>
 <div class="canvas" id="diagram">
   <div class="fig-header">
-    <p class="fig-title">How Pre-Commitments and Commit-Reveal-Delay-Challenge Work</p>
-    <p class="fig-sub">Unlinkable dust envelope today · Birth-height priority beats quantum attackers later</p>
+    <p class="fig-title">How Advance Commitments Could Protect Existing Keys</p>
+    <p class="fig-sub">Proof-of-work timestamping establishes priority without a trusted third party</p>
   </div>
-  <svg viewBox="0 0 940 604" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Commitment anatomy and commit-reveal-delay-challenge timeline">
+  <p class="fig-note">Illustrative recovery scenario (candidate CHIP-2026-12_PQM): assumes migration rules are active and ordinary spending with the compromised key has been restricted.</p>
+  <svg viewBox="0 0 940 622" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plain-English overview of how sealed advance commitments and proposed commit-reveal-delay-challenge recovery work">
     <defs>
       <filter id="card-shadow" x="-4%" y="-4%" width="108%" height="112%">
         <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.06"/>
@@ -103,171 +107,142 @@
       </marker>
     </defs>
 
-    <!-- ==================== PANEL 1: COMMITMENT ANATOMY ==================== -->
-    <rect x="8" y="8" width="924" height="174" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
-    <rect x="22" y="19" width="248" height="22" rx="11" fill="var(--warning-bg)" stroke="#fcd34d" stroke-width="1"/>
-    <text x="146" y="34" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--warning-text)">1. SEALED COMMITMENT (CREATED TODAY)</text>
-    <text x="282" y="34" font-size="12" class="sub">Your original coins stay untouched — only a ~600 sat dust output goes on-chain</text>
+    <!-- ==================== PANEL 1: SEALED ENVELOPE IN ADVANCE ==================== -->
+    <rect x="8" y="8" width="924" height="168" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
+    <rect x="22" y="20" width="332" height="24" rx="12" fill="var(--warning-bg)" stroke="#fcd34d" stroke-width="1"/>
+    <text x="188" y="36" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--warning-text)">1. PREPARE IN ADVANCE (BEFORE COMPROMISE)</text>
+    <text x="366" y="36" font-size="12.5" class="sub">Your original coins stay untouched and usable</text>
 
-    <!-- 4 Inputs inside dashed "Local Wallet Assembly" frame -->
-    <rect x="22" y="52" width="514" height="114" rx="9" fill="#ffffff" fill-opacity="0.7" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="4 3"/>
-    <text x="32" y="68" font-size="10" class="sub">Prepared locally from wallet seed (kept secret until Reveal)</text>
+    <!-- Box A -->
+    <rect x="22" y="56" width="276" height="104" rx="9" fill="var(--card)" stroke="var(--border)" stroke-width="1.3" filter="url(#card-shadow)"/>
+    <text x="36" y="81" font-size="13.5" class="title">A. Prepare a Private Instruction</text>
+    <text x="36" y="103" font-size="11.8" class="body">Your wallet creates a secret note naming</text>
+    <text x="36" y="121" font-size="11.8" class="body">a fresh replacement key and signs it</text>
+    <text x="36" y="139" font-size="11.8" class="body">to demonstrate prior key control.</text>
 
-    <!-- Box 1: old_pk -->
-    <rect x="32" y="78" width="116" height="76" rx="7" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" filter="url(#card-shadow)"/>
-    <text x="90" y="99" text-anchor="middle" font-size="11.5" class="mono">old_pk</text>
-    <text x="90" y="118" text-anchor="middle" font-size="10.2" class="body">Exposed public</text>
-    <text x="90" y="133" text-anchor="middle" font-size="10.2" class="body">key to protect</text>
+    <!-- Arrow A -> B -->
+    <line x1="300" y1="108" x2="328" y2="108" stroke="var(--subtle-foreground)" stroke-width="1.8" marker-end="url(#arr)"/>
 
-    <!-- Box 2: secret -->
-    <rect x="156" y="78" width="116" height="76" rx="7" fill="var(--card)" stroke="var(--border)" stroke-width="1.2" filter="url(#card-shadow)"/>
-    <text x="214" y="99" text-anchor="middle" font-size="11.5" class="mono">secret (32B)</text>
-    <text x="214" y="118" text-anchor="middle" font-size="10.2" class="body">Seed-derived;</text>
-    <text x="214" y="133" text-anchor="middle" font-size="10.2" class="body">hides linkability</text>
+    <!-- Box B -->
+    <rect x="332" y="56" width="264" height="104" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.3" filter="url(#card-shadow)"/>
+    <text x="346" y="81" font-size="13.5" class="title">B. Seal Into a Fingerprint</text>
+    <text x="346" y="103" font-size="11.8" class="body">The instruction is hashed locally into</text>
+    <text x="346" y="121" font-size="11.8" class="body">a 32-byte digital fingerprint that does</text>
+    <text x="346" y="139" font-size="11.8" class="body">not disclose which key it protects.</text>
 
-    <!-- Box 3: H(new_pk) -->
-    <rect x="280" y="78" width="118" height="76" rx="7" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.2" filter="url(#card-shadow)"/>
-    <text x="339" y="99" text-anchor="middle" font-size="11" class="mono">SHA256(new_pk)</text>
-    <text x="339" y="118" text-anchor="middle" font-size="10.2" class="body">Hash of fresh key</text>
-    <text x="339" y="133" text-anchor="middle" font-size="10.2" class="body">(staging or PQ)</text>
+    <!-- Arrow B -> C -->
+    <line x1="598" y1="108" x2="626" y2="108" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arr-ok)"/>
 
-    <!-- Box 4: sig(old_sk) -->
-    <rect x="406" y="78" width="120" height="76" rx="7" fill="var(--card)" stroke="var(--success)" stroke-width="1.2" filter="url(#card-shadow)"/>
-    <text x="466" y="99" text-anchor="middle" font-size="11.5" class="mono">sig(old_sk)</text>
-    <text x="466" y="118" text-anchor="middle" font-size="10.2" class="body">Proves ownership</text>
-    <text x="466" y="133" text-anchor="middle" font-size="10.2" class="body">before Q-day</text>
+    <!-- Box C -->
+    <rect x="630" y="56" width="286" height="104" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <text x="644" y="81" font-size="13.5" class="title">C. Timestamp on Bitcoin Cash</text>
+    <text x="644" y="103" font-size="11.8" class="body">A tiny on-chain output (~600 sats)</text>
+    <text x="644" y="121" font-size="11.8" class="body">permanently records block height H1.</text>
+    <text x="644" y="139" font-size="11.8" class="body">Your main balance never moves.</text>
 
-    <!-- Arrow Inputs -> Hash -->
-    <line x1="538" y1="112" x2="560" y2="112" stroke="var(--subtle-foreground)" stroke-width="1.8" marker-end="url(#arr)"/>
-
-    <!-- SHA-256 Envelope Box -->
-    <rect x="564" y="74" width="90" height="76" rx="9" fill="var(--chart-1-bg)" stroke="var(--chart-1)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <text x="609" y="101" text-anchor="middle" font-size="12" class="title" fill="var(--chart-1-text)">SHA-256</text>
-    <text x="609" y="118" text-anchor="middle" font-size="10.5" class="body">Seals into</text>
-    <text x="609" y="134" text-anchor="middle" font-size="11.5" class="mono">32B hash C</text>
-
-    <!-- Arrow Hash -> On-Chain UTXO -->
-    <line x1="656" y1="112" x2="678" y2="112" stroke="var(--success)" stroke-width="1.8" marker-end="url(#arr-ok)"/>
-
-    <!-- On-Chain Dust UTXO Box -->
-    <rect x="682" y="54" width="236" height="112" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="692" y="64" width="128" height="18" rx="9" fill="var(--success-bg)"/>
-    <text x="756" y="77" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--success-text)">34B BARE P2S UTXO</text>
-    <text x="692" y="102" font-size="10.8" class="mono">0x20 &lt;C&gt; OP_CRYPTOCOMMIT</text>
-    <text x="692" y="122" font-size="10.5" class="body">~600 sat dust (paid from change UTXO)</text>
-    <text x="692" y="138" font-size="10.5" class="body">Opaque on-chain; immutable block height</text>
-    <text x="692" y="154" font-size="10.5" class="body">ages permanently in the UTXO set.</text>
-
-    <!-- ==================== PANEL 2: TIMELINE ==================== -->
-    <rect x="8" y="198" width="924" height="398" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
-    <rect x="22" y="209" width="322" height="22" rx="11" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
-    <text x="183" y="224" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">2. COMMIT-REVEAL-DELAY-CHALLENGE TIMELINE</text>
-    <text x="356" y="224" font-size="11.8" class="sub">Earlier height wins — post-Q-day claims wait; aged commits can fast-track</text>
+    <!-- ==================== PANEL 2: PROPOSED RECOVERY TIMELINE ==================== -->
+    <rect x="8" y="192" width="924" height="422" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
+    <rect x="22" y="204" width="388" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
+    <text x="216" y="220" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">2. PROPOSED COMMIT–REVEAL–DELAY–CHALLENGE TIMELINE</text>
+    <text x="422" y="220" font-size="12" class="sub">Earlier block height outranks newer claims</text>
 
     <!-- Timeline Axis -->
-    <line x1="48" y1="286" x2="892" y2="286" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+    <line x1="48" y1="288" x2="892" y2="288" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
 
-    <!-- Challenge Window Highlight Span -->
-    <rect x="470" y="274" width="364" height="24" rx="12" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.2"/>
-    <text x="652" y="264" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--warning-text)">CHALLENGE WINDOW (3-36 MONTHS BY UTXO AGE)</text>
+    <!-- Waiting Period Highlight Span -->
+    <rect x="470" y="276" width="364" height="24" rx="12" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.2"/>
+    <text x="652" y="266" text-anchor="middle" font-size="10.2" class="badge-txt" fill="var(--warning-text)">PROPOSED WAITING PERIOD (ILLUSTRATIVE: 3–36 MONTHS; SUBJECT TO REVIEW)</text>
 
-    <!-- Vertical connectors -->
-    <line x1="106" y1="296" x2="106" y2="332" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <line x1="288" y1="296" x2="288" y2="332" stroke="var(--danger)" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <line x1="470" y1="296" x2="470" y2="332" stroke="var(--danger)" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <line x1="652" y1="296" x2="652" y2="332" stroke="var(--chart-1)" stroke-width="1.4" stroke-dasharray="3 3"/>
-    <line x1="834" y1="296" x2="834" y2="332" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <!-- Vertical Connectors -->
+    <line x1="106" y1="298" x2="106" y2="336" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <line x1="288" y1="298" x2="288" y2="336" stroke="var(--danger)" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <line x1="470" y1="298" x2="470" y2="336" stroke="var(--danger)" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <line x1="652" y1="298" x2="652" y2="336" stroke="var(--chart-1)" stroke-width="1.4" stroke-dasharray="3 3"/>
+    <line x1="834" y1="298" x2="834" y2="336" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
 
     <!-- Timeline Dots & Labels -->
-    <circle cx="106" cy="286" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="106" y="264" text-anchor="middle" font-size="10.5" class="time-lbl">TODAY (BLOCK H1)</text>
+    <circle cx="106" cy="288" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="106" y="266" text-anchor="middle" font-size="10.2" class="time-lbl">BEFORE COMPROMISE (H1)</text>
 
-    <circle cx="288" cy="286" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="288" y="264" text-anchor="middle" font-size="10.5" class="time-lbl">Q-DAY (BLOCK H2)</text>
+    <circle cx="288" cy="288" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="288" y="266" text-anchor="middle" font-size="10.2" class="time-lbl">COMPROMISE (H2)</text>
 
-    <circle cx="470" cy="286" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="470" y="317" text-anchor="middle" font-size="9.5" class="sub">Attack starts window</text>
+    <circle cx="470" cy="288" r="8" fill="var(--danger)" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="470" y="320" text-anchor="middle" font-size="10.2" class="sub">Claim starts wait</text>
 
-    <!-- Fast Spend Diamond Marker (between 3 and 4 on the challenge window) -->
-    <polygon points="561,276 571,286 561,296 551,286" fill="var(--fast)" stroke="#ffffff" stroke-width="2"/>
-    <circle cx="561" cy="286" r="2.2" fill="#ffffff"/>
-    <text x="561" y="317" text-anchor="middle" font-size="9.5" class="fast-lbl">Fast spend</text>
+    <circle cx="652" cy="288" r="8" fill="var(--chart-1)" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="652" y="320" text-anchor="middle" font-size="10.2" class="sub">Earlier commit wins</text>
 
-    <circle cx="652" cy="286" r="8" fill="var(--chart-1)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="652" y="317" text-anchor="middle" font-size="9.5" class="sub">H1 &lt; H2 overwrites</text>
+    <circle cx="834" cy="288" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="834" y="320" text-anchor="middle" font-size="10.2" class="sub">Wait completes</text>
 
-    <circle cx="834" cy="286" r="8" fill="var(--success)" stroke="#ffffff" stroke-width="2.5"/>
-    <text x="834" y="317" text-anchor="middle" font-size="9.5" class="sub">Window matures</text>
+    <!-- Card 1: Owner Prepares -->
+    <rect x="22" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="32" y="348" width="68" height="19" rx="9.5" fill="var(--success-bg)"/>
+    <text x="66" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--success-text)">OWNER</text>
+    <text x="32" y="388" font-size="13" class="title">1. Seal Envelope</text>
+    <text x="32" y="409" font-size="11.5" class="body">Records fingerprint</text>
+    <text x="32" y="426" font-size="11.5" class="body">at block H1 in advance.</text>
+    <text x="32" y="448" font-size="11.5" class="body">Coins stay untouched</text>
+    <text x="32" y="465" font-size="11.5" class="body">while protected key</text>
+    <text x="32" y="482" font-size="11.5" class="body">remains concealed.</text>
 
-    <!-- Card 1: Owner Pre-Commits -->
-    <rect x="22" y="334" width="168" height="162" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <rect x="32" y="344" width="66" height="17" rx="8.5" fill="var(--success-bg)"/>
-    <text x="65" y="356" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--success-text)">OWNER</text>
-    <text x="32" y="380" font-size="12.5" class="title">1. Pre-Commit</text>
-    <text x="32" y="399" font-size="10.8" class="body">Anchors dust output C</text>
-    <text x="32" y="414" font-size="10.8" class="body">at block H1 (pre-Q-day).</text>
-    <text x="32" y="433" font-size="10.8" class="body">Original coins never</text>
-    <text x="32" y="448" font-size="10.8" class="body">move; commitment stays</text>
-    <text x="32" y="463" font-size="10.8" class="body">private and unlinkable.</text>
+    <!-- Card 2: Key Compromised -->
+    <rect x="204" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="214" y="348" width="82" height="19" rx="9.5" fill="var(--danger-bg)"/>
+    <text x="255" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
+    <text x="214" y="388" font-size="13" class="title">2. Key Derived</text>
+    <text x="214" y="409" font-size="11.5" class="body">Derives a private key</text>
+    <text x="214" y="426" font-size="11.5" class="body">from a public key.</text>
+    <text x="214" y="448" font-size="11.5" class="body">They can only publish</text>
+    <text x="214" y="465" font-size="11.5" class="body">a newer envelope at</text>
+    <text x="214" y="482" font-size="11.5" class="body">block H2 &gt; H1.</text>
 
-    <!-- Card 2: Q-Day Arrives -->
-    <rect x="204" y="334" width="168" height="162" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <rect x="214" y="344" width="78" height="17" rx="8.5" fill="var(--danger-bg)"/>
-    <text x="253" y="356" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
-    <text x="214" y="380" font-size="12.5" class="title">2. Key Cracked</text>
-    <text x="214" y="399" font-size="10.8" class="body">CRQC derives old_sk</text>
-    <text x="214" y="414" font-size="10.8" class="body">from an exposed pubkey.</text>
-    <text x="214" y="433" font-size="10.8" class="body">Attacker can only commit</text>
-    <text x="214" y="448" font-size="10.8" class="body">at newer block H2 &gt; H1</text>
-    <text x="214" y="463" font-size="10.8" class="body">(plus 100-block wait).</text>
+    <!-- Card 3: Competing Claim -->
+    <rect x="386" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
+    <rect x="396" y="348" width="82" height="19" rx="9.5" fill="var(--danger-bg)"/>
+    <text x="437" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
+    <text x="396" y="388" font-size="13" class="title">3. Reveals First</text>
+    <text x="396" y="409" font-size="11.5" class="body">Attacker opens H2</text>
+    <text x="396" y="426" font-size="11.5" class="body">envelope first under</text>
+    <text x="396" y="443" font-size="11.5" class="body">migration rules.</text>
+    <text x="396" y="465" font-size="11.5" class="body">Migration spend must</text>
+    <text x="396" y="482" font-size="11.5" class="body">wait out the period.</text>
 
-    <!-- Card 3: Attacker Reveals First -->
-    <rect x="386" y="334" width="168" height="162" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
-    <rect x="396" y="344" width="78" height="17" rx="8.5" fill="var(--danger-bg)"/>
-    <text x="435" y="356" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--danger-text)">ATTACKER</text>
-    <text x="396" y="380" font-size="12.5" class="title">3. Reveals First</text>
-    <text x="396" y="399" font-size="10.8" class="body">Spends H2 dust commit</text>
-    <text x="396" y="414" font-size="10.8" class="body">to claim old_pk in</text>
-    <text x="396" y="429" font-size="10.8" class="body">migrations_db.</text>
-    <text x="396" y="448" font-size="10.8" class="body">Coins remain frozen for</text>
-    <text x="396" y="463" font-size="10.8" class="body">the full delay window.</text>
+    <!-- Card 4: Owner Supersedes -->
+    <rect x="568" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="578" y="348" width="68" height="19" rx="9.5" fill="var(--chart-1-bg)"/>
+    <text x="612" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--chart-1-text)">OWNER</text>
+    <text x="578" y="388" font-size="13" class="title">4. Earlier Wins</text>
+    <text x="578" y="409" font-size="11.5" class="body">Owner is alerted and</text>
+    <text x="578" y="426" font-size="11.5" class="body">opens H1 envelope</text>
+    <text x="578" y="443" font-size="11.5" class="body">during the wait.</text>
+    <text x="578" y="465" font-size="11.5" class="body">Because H1 &lt; H2, the</text>
+    <text x="578" y="482" font-size="11.5" class="body">earlier record wins.</text>
 
-    <!-- Card 4: Owner Overwrites -->
-    <rect x="568" y="334" width="168" height="162" rx="9" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="578" y="344" width="66" height="17" rx="8.5" fill="var(--chart-1-bg)"/>
-    <text x="611" y="356" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--chart-1-text)">OWNER</text>
-    <text x="578" y="380" font-size="12.5" class="title">4. Overwrites</text>
-    <text x="578" y="399" font-size="10.8" class="body">Watchtower alerts owner.</text>
-    <text x="578" y="414" font-size="10.8" class="body">Owner reveals H1 dust</text>
-    <text x="578" y="429" font-size="10.8" class="body">commit during window.</text>
-    <text x="578" y="448" font-size="10.8" class="body">Because H1 &lt; H2, nodes</text>
-    <text x="578" y="463" font-size="10.8" class="body">atomically overwrite DB.</text>
-
-    <!-- Card 5: Migration Spend -->
-    <rect x="750" y="334" width="168" height="162" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="760" y="344" width="66" height="17" rx="8.5" fill="var(--success-bg)"/>
-    <text x="793" y="356" text-anchor="middle" font-size="9.5" class="badge-txt" fill="var(--success-text)">OWNER</text>
-    <text x="760" y="380" font-size="12.5" class="title">5. Safe Spend</text>
-    <text x="760" y="399" font-size="10.8" class="body">Spends original UTXO</text>
-    <text x="760" y="414" font-size="10.8" class="body">using zero dummy in</text>
-    <text x="760" y="429" font-size="10.8" class="body">scriptSig + detached</text>
-    <text x="760" y="444" font-size="10.8" class="body">sig from new_pk.</text>
-    <text x="760" y="463" font-size="10.8" class="body">old_sk is never needed.</text>
+    <!-- Card 5: Spend With Replacement Key -->
+    <rect x="750" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
+    <rect x="760" y="348" width="68" height="19" rx="9.5" fill="var(--success-bg)"/>
+    <text x="794" y="361" text-anchor="middle" font-size="9.8" class="badge-txt" fill="var(--success-text)">OWNER</text>
+    <text x="760" y="388" font-size="13" class="title">5. Replacement Spend</text>
+    <text x="760" y="409" font-size="11.5" class="body">Once eligible, owner</text>
+    <text x="760" y="426" font-size="11.5" class="body">spends original coins</text>
+    <text x="760" y="443" font-size="11.5" class="body">using the new key.</text>
+    <text x="760" y="465" font-size="11.5" class="body">Compromised key is</text>
+    <text x="760" y="482" font-size="11.5" class="body">no longer relied on.</text>
 
     <!-- Bottom Dual Callout Bars -->
-    <!-- Left Callout: Immediate Sweep for Aged Commits (with matching diamond legend) -->
-    <rect x="22" y="510" width="442" height="72" rx="9" fill="var(--fast-tint)" stroke="var(--fast-border)" stroke-width="1.2"/>
-    <polygon points="41,518 49,526 41,534 33,526" fill="var(--fast)" stroke="#ffffff" stroke-width="1.6"/>
-    <circle cx="41" cy="526" r="1.8" fill="#ffffff"/>
-    <text x="56" y="530" font-size="11.2" class="title" fill="var(--fast-text)">Early-Commit Fast Track (Immediate Sweep):</text>
-    <text x="34" y="548" font-size="10.6" class="body">Commitments old enough that no QC could have created them</text>
-    <text x="34" y="564" font-size="10.6" class="body">(pre-cutoff) can sweep immediately — no 3-36 month delay.</text>
+    <!-- Left Callout: No Q-Day Cutoff Needed -->
+    <rect x="22" y="520" width="442" height="78" rx="9" fill="var(--warning-tint)" stroke="#fcd34d" stroke-width="1.2"/>
+    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">No Q-Day Cutoff Needed — Monitoring Still Matters</text>
+    <text x="36" y="563" font-size="11.5" class="body">Consensus only checks which valid commitment came first. Waiting periods</text>
+    <text x="36" y="581" font-size="11.5" class="body">and alert services give holders time to detect and supersede newer claims.</text>
 
-    <!-- Right Callout: Staging Key Escape Hatch -->
-    <rect x="476" y="510" width="442" height="72" rx="9" fill="var(--chart-2-tint)" stroke="#c4b5fd" stroke-width="1.2"/>
-    <text x="488" y="530" font-size="11.2" class="title" fill="var(--chart-2-text)">Staging-Key Escape Hatch (Scheme-Agnostic):</text>
-    <text x="488" y="548" font-size="10.6" class="body">If H1 targeted a fresh secp256k1 staging key, it stays hidden</text>
-    <text x="488" y="564" font-size="10.6" class="body">behind SHA-256 — chain one hop (staging -&gt; PQ) before spend.</text>
+    <!-- Right Callout: Intermediate Recovery Key -->
+    <rect x="476" y="520" width="442" height="78" rx="9" fill="var(--chart-2-tint)" stroke="#c4b5fd" stroke-width="1.2"/>
+    <text x="490" y="543" font-size="12" class="title" fill="var(--chart-2-text)">Intermediate Recovery Key (No PQ Lock-In Today)</text>
+    <text x="490" y="563" font-size="11.5" class="body">Your H1 envelope can target a confidential fresh key today and later</text>
+    <text x="490" y="581" font-size="11.5" class="body">chain to whichever PQ scheme Bitcoin Cash activates in the future.</text>
   </svg>
 </div>
 </body>
