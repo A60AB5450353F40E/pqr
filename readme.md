@@ -2,11 +2,11 @@
 
         Title: CHIP-2026-12_PQR: Bitcoin Cash Post-Quantum Readiness Roadmap
         First Submission Date: 2026-12-16
-        Last Reviewed: 2026-12-16
+        Last Reviewed: 2026-12-18
         Owners: bitcoincashautist (ac-A60AB5450353F40E)
         Type: Informational
         Layers: Consensus, Applications, Wallet Standards
-        Version: 1.0
+        Version: 1.0.1
         Status: Draft
 
 ## Summary
@@ -227,9 +227,10 @@ This strategy builds on earlier research and practical experimentation:
 - **April 2026 — Challenge-based migration:** [*Quantum-Resistant Bitcoin Cash: A Challenge-Based Transition Protocol*](https://bitcoincashresearch.org/t/quantum-resistant-bitcoin-cash-a-challenge-based-transition-protocol/1804)
   extended the concept with a challenge period during which earlier commitments
   can supersede later competing claims.
-- **December 2026 — Candidate consensus specification:** [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
-  develops this strategy into a proposed consensus-level key migration
-  mechanism with signature-authenticated advance commitments.
+- **December 2026 — Candidate consensus research:** [CHIP-2026-12_PQKM](https://gitlab.com/0353F40E/pqkm)
+  ([discussion](https://bitcoincashresearch.org/t/chip-2026-12-pqkm-post-quantum-key-migration-for-bitcoin-cash/2732),
+  Active Research) develops this strategy into a candidate consensus-level key
+  migration mechanism with signature-authenticated advance commitments.
 
 Independently, David Chaum's [Q-Proof](https://github.com/timechainimmortality/q-proof)
 explores a related approach for Bitcoin (BTC), timestamping commitments to
@@ -265,7 +266,7 @@ deployed or accepted for activation:
 | Network Upgrade | Original Purpose | Post-Quantum Readiness Benefit |
 | --- | --- | --- |
 | May 2025 (VM Limits & BigInt) | More capable, efficient programmable contracts | Enables complex cryptographic verification in Script |
-| May 2026 (Loops, Functions, Bitwise, P2S) | Expressive contract development and compact outputs | Enables practical pure-Script PQ vaults and compact 34B advance commitments |
+| May 2026 (Loops, Functions, Bitwise, P2S) | Expressive contract development and compact outputs | Enables practical pure-Script PQ vaults, native 128-bit PQ STARK verifiers, and compact bare P2S advance commitments (e.g., 50B SHA-384) |
 | May 2027 (`CHIP-2025-03`, Accepted) | Faster confirmations and smoother UX (1-min target interval) | Substantially narrows the in-flight public-key exposure window |
 
 These capabilities illustrate the value of Bitcoin Cash's incremental,
@@ -337,7 +338,7 @@ converging on ecosystem adoption and long-term cryptographic agility (Step 8).
 
 ## Live Progress Tracker
 
-*Last reviewed: 2026-12-16.*
+*Last reviewed: 2026-12-18.*
 
 Rather than collapsing progress into a single label, this tracker separates
 **implementation**, **independent review**, and **deployment / next
@@ -346,13 +347,14 @@ deliverable**:
 | Step | Milestone | Specification / Implementation | Independent Review | Deployment / Next Verifiable Deliverable |
 | --- | --- | --- | --- | --- |
 | 1 | Improved Wallet Practices (Single-Use Keys & Balance Splitting) | Available (boosted by accepted May '27 `CHIP-2025-03`) | Established practice | Adoption underway (e.g., Coinbase BCH rollout Dec 2026–Feb 2027); publish concise wallet & custodian guidance |
-| 2a | Script PQ Vault Contracts (`rev7.0`, `PQVault`, `Quantumroot`) | Mainnet demonstrations (`rev7.0` frozen; `PQVault` `rev3.0` live; `Quantumroot` preview) | External audit pending | Independent audit of pinned vault spec + cross-wallet recovery demo across two independent implementations |
+| 2a | Script PQ Vaults & PQ STARKs (`rev7.0`/`rev7.1.1`, `PQVault`, `Quantumroot`, `Verifier.cash`) | Mainnet demonstrations (`rev7.0` frozen + `rev7.1.1` SHRINCS verified; `PQVault` `rev3.0` live; `Quantumroot` experimental in OPTN Wallet; 128-bit STARKs on BCHN v29.1.0) | Lean 4 / Z3 formal verification (`PQVault`, `Verifier.cash`); external audits & `R1`–`R6` review pending | Independent audit of pinned vault & STARK specs + cross-wallet recovery demo across two independent implementations |
 | 2b | Established Wallet & Full-Node Vault Support | Proposed | Pending | Maintainer-reviewed integration design for BCHN and peer custody software |
-| 3 | Minimal Advance Commitment Standard | Proposed | Pending | Spin off standalone commitment spec & test vectors from candidate `CHIP-2026-12_PQM` + stakeholder sign-off in principle |
+| 3 | Minimal Advance Commitment Standard | Proposed | Pending | Spin off standalone commitment spec & test vectors from candidate `CHIP-2026-12_PQKM` + stakeholder sign-off in principle |
 | 4 | Reliable Long-Term Recovery Standard | Proposed | Pending | Hardened HD derivation & encrypted backup spec + cross-wallet restoration tests |
 | 5 | Optional Wallet-Assisted Advance Commitments | Pending Steps 3–4 (`P2S` live today) | Pending | Opt-in wallet prototype validated against Step 3–4 vectors and restoration tests |
-| 6 | Native Post-Quantum Signatures (`CHIP-2026-06`) | Draft CHIP | Ongoing discussion | Reviewed reference implementation, benchmarks, and verification weights |
-| 7 | Existing-Key Migration (candidate: `CHIP-2026-12_PQM`) | Draft CHIP | Ongoing discussion | Formalized state machine, tick-normalized windows, reference implementation, and benchmarks |
+| 6a | Signature Hash Introspection (`CHIP-2026-06_OSH`, `OP_SIGHASH`) | Draft CHIP + prototype BCHN MR `!2119` (targeting May 2028) | Ongoing discussion | Finalize cost accounting & align for May 2028 (shrinks Script vaults and completes `OP_CHECKSIG == OP_SIGHASH + OP_CHECKDATASIG`) |
+| 6b | Native Post-Quantum & Generic Signatures (`CHIP-2026-06_GS`) | Draft CHIP | Ongoing discussion | Reviewed reference implementation, benchmarks, and verification weights |
+| 7 | Existing-Key Migration (candidate: `CHIP-2026-12_PQKM`) | Active Research (v0.4 WIP; not yet a Draft CHIP) | Ongoing discussion | Finalize Phase 1 commitment contract (`SC-1`–`SC-10`), formalize state machine & `outer_version = 5` envelope, reference implementation, and benchmarks |
 | 8 | Ecosystem Adoption & Long-Term Cryptographic Agility | Target state | Pending | Broad wallet, exchange, hardware, and contract adoption across Steps 6 + 7 |
 
 ## The Eight Milestones
@@ -403,14 +405,16 @@ upgrade to begin testing and adopting post-quantum custody.
 
 | Project | Contribution | Current Maturity |
 | --- | --- | --- |
-| [Universal PQ Vault Architecture](https://bitcoincashresearch.org/t/universal-hybrid-post-quantum-wrapper-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745) | Modular Script PQ vault profiles (`SLH-DSA-SHA2-128s`, hybrid, escape, MMR multisig) with aligned `CHIP-2026-06` key tags | `rev7.0` specification freeze & mainnet test spends; pending external audit |
+| [Universal PQ Vault Architecture](https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745) | Modular Script PQ vault profiles (`SLH-DSA-SHA2-128s`, hybrid, escape, MMR multisig) with aligned `CHIP-2026-06_GS` key tags | `rev7.0` specification freeze (all 7 paths live on mainnet) + experimental `rev7.1.1` SHRINCS (`0xf1`/`0xf2`) plug-ins verified across 9 mainnet paths; pending external audit |
 | [PQVault](https://pqvault.cash) | Non-custodial web wallet deploying the `rev3.0` hybrid + escape wrapper | Live mainnet application (with Lean 4 / Z3 / BCHN differential testing) |
-| [Quantumroot](https://blog.bitjson.com/quantumroot/) | Alternative CashToken-delegated LM-OTS vault with cross-address aggregation | Unreviewed developer preview (Jul 2025) |
+| [Quantumroot](https://blog.bitjson.com/quantumroot/) | Alternative CashToken-delegated LM-OTS vault with cross-address aggregation | Available as an [experimental feature](https://github.com/OPTNLabs/OPTNWallet/commit/02a63131125e5e422e093792954e54d41e85b05e) in [OPTN Wallet](https://www.optnlabs.com/wallet); external audit pending |
+| [Verifier.cash](https://www.verifier.cash/) ([BCR thread](https://bitcoincashresearch.org/t/on-chain-stark-zkvm-verifiers-for-bch-verifier-cash/2841)) | Pure-Script 128-bit post-quantum STARK & zkVM verifiers (`35.6 KB` Universal zkVM, `35.9 KB` WHIR private spend, `75.3 KB` Plonky3, `89.2 KB` BLAKE3+SHA-256) | Verified on unmodified BCHN v29.1.0 default mainnet relay rules; 100% Lean 4 bytecode certification for sub-36 KB leaders (`R1`–`R6` open human review underway) |
 | Established wallet & node integration | Turnkey custody inside widely trusted software (starting with BCHN) | Proposed (top Track A priority) |
 
 Modular Script wrappers also allow evaluating additional signature schemes
-(such as LMS, FN-DSA, or [SHRINCS](https://github.com/SHRINCS/shrincs-bip)),
-subject to appropriate security review, without changing consensus rules.
+(such as LMS, FN-DSA, or [SHRINCS](https://github.com/SHRINCS/shrincs-bip)—already
+demonstrated live on mainnet in `rev7.1.1`), subject to appropriate security
+review, without changing consensus rules.
 
 **Two key credibility milestones for Step 2:**
 
@@ -433,10 +437,12 @@ air-gapped backups, tax-sensitive holdings, multisigs, and immutable contracts
 with exposed keys need a way to prepare without moving coins today.
 
 Bitcoin Cash's existing bare Pay-to-Script (P2S) rules ([CHIP-2024-12](https://bitcoincashresearch.org/t/chip-2024-12-p2s-pay-to-script/1451))
-already allow placing a compact 32-byte commitment in a 34-byte locking script
-on-chain. Initial standardization requires agreement on two items (to be spun
-off from candidate solution [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
-into a short dedicated specification):
+already allow placing a compact commitment in a bare P2S locking script
+(e.g., a 48-byte SHA-384 digest in a 50-byte output, ~621 sats dust in
+`CHIP-2026-12_PQKM`) on-chain. Initial standardization requires agreement on
+two items (to be spun off from candidate solution
+[CHIP-2026-12_PQKM](https://gitlab.com/0353F40E/pqkm) into a short dedicated
+specification):
 
 1. **Social commitment before cryptographic commitment:** Before encouraging
    widespread publication of advance commitments, this roadmap seeks explicit
@@ -447,8 +453,10 @@ into a short dedicated specification):
    for early preparation.
 2. **Minimal commitment format:** Coordinate one reserved disabled opcode byte
    (`OP_CRYPTOCOMMIT`) and a compact commitment template linking an exposed key
-   to the SHA-256 hash of a fresh intermediate recovery key (plus hardware
-   wallet signing modes validated against real devices).
+   to the cryptographic hash (e.g., SHA-384 in `CHIP-2026-12_PQKM` so early
+   commitments avoid becoming a 256-bit bottleneck) of a fresh intermediate
+   recovery key, plus hardware-wallet signing modes validated against real
+   devices.
 
 **Cross-chain interoperability opportunity:** Related projects such as David
 Chaum's [Q-Proof](https://github.com/timechainimmortality/q-proof) provide
@@ -460,8 +468,8 @@ security review, and preservation of Bitcoin Cash's consensus independence.
 
 Using a fresh, confidential `secp256k1` intermediate recovery key ("staging
 key") means **no agreement on post-quantum algorithms is required today**.
-Because the replacement key stays hidden behind SHA-256, it can later chain to
-whichever post-quantum scheme activates in Step 6.
+Because the replacement key stays hidden behind a cryptographic hash, it can
+later chain to whichever post-quantum scheme activates in Step 6.
 
 #### Step 4: Make Long-Term Recovery Simple and Reliable
 
@@ -506,11 +514,17 @@ deterrence against attacking exposed keys.
 
 #### Step 6 (Track B1 — Independent; Can Ship First): Native Post-Quantum Signatures
 
-In parallel with Steps 3–5 and 7—and potentially activating first—[CHIP-2026-06](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864)
+In parallel with Steps 3–5 and 7—and potentially activating first—[CHIP-2026-06_GS](https://bitcoincashresearch.org/t/chip-2026-06-gs-post-quantum-and-generic-signatures/1864)
 proposes adding native post-quantum and hybrid verification directly to BCH's
 signature opcodes (`OP_CHECKSIG`, `OP_CHECKMULTISIG`, `OP_CHECKDATASIG`),
 starting with conservative hash-based signatures (FIPS 205 SLH-DSA) inside an
 extensible scheme registry.
+
+Alongside it, [CHIP-2026-06_OSH (`OP_SIGHASH`)](https://bitcoincashresearch.org/t/chip-2026-06-osh-signature-hash-introspection-op-sighash/1869)
+(targeting May 2028) factors `OP_CHECKSIG` into `OP_SIGHASH + OP_CHECKDATASIG`,
+providing an `O(1)`, 2-byte, node-audited sighash optimization for both Step 2
+Script vaults (`pqcash`, `Quantumroot`) and future generic/PQ signature
+contracts.
 
 **Why add native support if Script vaults already work?**
 
@@ -522,14 +536,16 @@ extensible scheme registry.
 | Custom contract templates per wallet | Intended to support common wallet and contract signature operations |
 
 Because Step 2's `rev7.0` vault architecture aligns its public-key tagging with
-`CHIP-2026-06`, newly created vaults will be able to adopt native verification
-cleanly once activated while reusing familiar key-management workflows.
+`CHIP-2026-06_GS` (and preserves an offline spend-time upgrade path to
+`CHIP-2026-06_OSH` for dormant UTXOs), newly created vaults will be able to
+adopt native verification cleanly once activated while reusing familiar
+key-management workflows.
 
 #### Step 7 (Track B2 — Depends on Step 3): Existing-Key Migration
 
 Would activate consensus rules to recognize advance commitments, enforce
 waiting (challenge) periods, and allow spending existing coins and contracts
-under replacement keys—with [CHIP-2026-12_PQM](https://github.com/A60AB5450353F40E/pqcm)
+under replacement keys—with [CHIP-2026-12_PQKM](https://gitlab.com/0353F40E/pqkm)
 as the current candidate consensus solution.
 
 - **Decoupled from PQ algorithm selection:** Can be reviewed and shipped
@@ -562,7 +578,11 @@ wallet seed. Recent research—including
 [Osuntokun's zk-STARK demonstration (2026)](https://groups.google.com/g/bitcoindev/c/Q06piCEJhkI)
 and [Botta et al., ZKPoSP (2026)](https://eprint.iacr.org/2026/1508)—shows how
 holders can prove knowledge of the secrets underlying their wallet's key
-derivation *without revealing those secrets*.
+derivation *without revealing those secrets*. Moreover, BCH's
+[Verifier.cash](https://bitcoincashresearch.org/t/on-chain-stark-zkvm-verifiers-for-bch-verifier-cash/2841)
+effort already demonstrates native 128-bit post-quantum STARK verification on
+Layer 1 in pure Script (`35.6–89.2 KB` under default BCHN relay policy),
+providing a concrete BCH-native foundation for evaluating such proofs.
 
 Bitcoin Cash should evaluate whether such proofs could qualify eligible
 migration claims for accelerated processing or reduced waiting periods,
@@ -612,10 +632,11 @@ does not move or lock up your coins.**
 
 1. **Seal an envelope in advance:** Your wallet prepares a private instruction
    naming a fresh replacement key you control, signs it with your existing key
-   to demonstrate prior control of the key, and hashes it into a 32-byte
-   digital fingerprint. It publishes that fingerprint in a tiny on-chain output
-   (~600 satoshis). Your main balance never moves, and the fingerprint itself
-   does not disclose which key it protects.
+   to demonstrate prior control of the key, and hashes it into a compact
+   cryptographic fingerprint (e.g., 48-byte SHA-384 in `CHIP-2026-12_PQKM`). It
+   publishes that fingerprint in a tiny on-chain output (~600 satoshis). Your
+   main balance never moves, and the fingerprint itself does not disclose which
+   key it protects.
 2. **Keep using your wallet normally:** While the commitment ages on-chain,
    your existing coins remain untouched. A future attacker who cracks your key
    can create a new envelope, but they cannot go back in time and publish it at
@@ -635,9 +656,10 @@ does not move or lock up your coins.**
    Cash has activated in the meantime.
 
 > **Status:** This recovery process is a proposed consensus mechanism
-> (candidate specification: `CHIP-2026-12_PQM`), not currently enforced by the
-> Bitcoin Cash network. Exact rules, monitoring tools, recovery requirements,
-> and activation remain subject to technical review and ecosystem consensus.
+> (candidate Active Research specification: `CHIP-2026-12_PQKM`), not currently
+> enforced by the Bitcoin Cash network. Exact rules, monitoring tools, recovery
+> requirements, and activation remain subject to technical review and ecosystem
+> consensus.
 
 ## Scope of Strategic Agreement and Decision Horizons
 
@@ -657,8 +679,9 @@ stakeholders to:
 | Establish interoperable commitment and recovery standards ahead of migration | Yes |
 | Recognize an agreed, finalized commitment format in future migration rules | Yes, in principle |
 | Develop native post-quantum signature support | Yes |
-| Specific `CHIP-2026-12_PQM` database, burn, or transaction extension design | Separate technical review |
-| Specific PQ algorithms and verification weights in `CHIP-2026-06` | Separate technical review |
+| Specific `CHIP-2026-12_PQKM` database, burn, or transaction extension design | Separate technical review |
+| Specific PQ algorithms and verification weights in `CHIP-2026-06_GS` | Separate technical review |
+| Specific sighash introspection rules and costing in `CHIP-2026-06_OSH` | Separate technical review |
 | Exact waiting-period durations, reset windows, or early-commit delay rules | Separate technical review |
 | Optional accelerated migration using zero-knowledge proofs of wallet seed provenance | Separate technical review |
 | Conditions for restricting compromised signature schemes and activation dates | Separate consensus decision |
@@ -669,7 +692,8 @@ stakeholders to:
    address practices (Step 1); independently audit pinned Script PQ vault
    contracts, demonstrate cross-wallet recovery, and design BCHN / established
    wallet integrations (Step 2); continue independent research, implementation,
-   and benchmarking for `CHIP-2026-06` and `CHIP-2026-12_PQM` (Steps 6–7).
+   and benchmarking for `CHIP-2026-06_OSH`, `CHIP-2026-06_GS`, and
+   `CHIP-2026-12_PQKM` (Steps 6–7).
 2. **Decisions Needed Before Wallet Commitment Rollout (Steps 3–5):** Broad
    stakeholder support in principle for honoring the finalized commitment
    format; standardized commitment serialization, reserved disabled opcode
@@ -801,7 +825,7 @@ recorded against the specific roadmap version reviewed.
 
 *Short-form strategic alignment statement:*
 
-> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.0), including
+> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.0.1), including
 > proactive post-quantum preparation and permissionless
 > commit–reveal–delay–challenge migration with priority for earlier valid
 > commitments, subject to independent review of individual technical
@@ -896,26 +920,34 @@ recorded against the specific roadmap version reviewed.
   [CHIP-2025-03: Faster Blocks for Bitcoin Cash](https://gitlab.com/0353F40E/fablous)
   (Accepted — Mainnet activation May 15, 2027).
 - bitcoincashautist & mainnet_pat (2026).
-  [Universal Post-Quantum Vault Architecture and SLH-DSA-SHA2-128s Verifier in Bitcoin Cash Script](https://bitcoincashresearch.org/t/universal-hybrid-post-quantum-wrapper-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745)
-  (`rev7.0` specification freeze, pending external verification) and
+  [Universal Post-Quantum Vault Architecture and SLH-DSA-SHA2-128s Verifier in Bitcoin Cash Script](https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745)
+  (`rev7.0` specification freeze + experimental `rev7.1.1` SHRINCS plug-ins verified live on mainnet, pending external audit) and
   [PQVault](https://pqvault.cash) (`rev3.0` live on mainnet).
 - Dreyzehner, J. (2025).
   [Quantumroot: Quantum-Secure Vaults for Bitcoin Cash](https://blog.bitjson.com/quantumroot/)
-  (developer preview).
+  (developer preview; experimental integration in [OPTN Wallet](https://www.optnlabs.com/wallet) via [commit `02a6313`](https://github.com/OPTNLabs/OPTNWallet/commit/02a63131125e5e422e093792954e54d41e85b05e)).
+- MathieuG et al. (2026).
+  [On-chain STARK & zkVM verifiers for BCH (Verifier.cash)](https://bitcoincashresearch.org/t/on-chain-stark-zkvm-verifiers-for-bch-verifier-cash/2841)
+  ([verifier.cash](https://www.verifier.cash/); 128-bit post-quantum STARK verifiers verified on BCHN v29.1.0 with Lean 4 bytecode certification).
 - Dreyzehner, J. (2024–2025).
   [CHIP-2024-12: Pay to Script (P2S)](https://bitcoincashresearch.org/t/chip-2024-12-p2s-pay-to-script/1451)
   (Active May 2026).
+- bitcoincashautist (2026).
+  [CHIP-2026-06_OSH: Signature Hash Introspection (OP_SIGHASH)](https://bitcoincashresearch.org/t/chip-2026-06-osh-signature-hash-introspection-op-sighash/1869)
+  ([GitLab](https://gitlab.com/0353F40E/sighash); Draft, targeting May 2028).
 - mainnet_pat & bitcoincashautist (2026).
-  [CHIP-2026-06: Post-Quantum and Hybrid Signatures](https://bitcoincashresearch.org/t/chip-2026-06-post-quantum-and-hybrid-signatures/1864)
+  [CHIP-2026-06_GS: Post-Quantum and Generic Signatures](https://bitcoincashresearch.org/t/chip-2026-06-gs-post-quantum-and-generic-signatures/1864)
   (Draft).
 - bitcoincashautist (2026).
-  [CHIP-2026-12_PQM: Post-Quantum Key Migration for Bitcoin Cash](https://github.com/A60AB5450353F40E/pqcm)
-  (Draft candidate solution; [discussion thread](https://bitcoincashresearch.org/t/chip-2026-12-post-quantum-key-migration-pqkm-for-bitcoin-cash-bch/2732)).
+  [CHIP-2026-12_PQKM: Post-Quantum Key Migration for Bitcoin Cash](https://gitlab.com/0353F40E/pqkm)
+  ([GitHub mirror](https://github.com/A60AB5450353F40E/pqkm); Active Research candidate solution; [discussion thread](https://bitcoincashresearch.org/t/chip-2026-12-pqkm-post-quantum-key-migration-for-bitcoin-cash/2732)).
 - conduition, Heilman, E., Nick, J., et al. (2026).
   [SHRINCS: Shrunken SPHINCS Draft BIP](https://github.com/SHRINCS/shrincs-bip).
 
 ## Changelog
 
+- **v1.0.1 — 2026-12-18**
+    - Non-normative tracker and reference sync (`v1.0` stakeholder statements remain valid): updated renamed CHIP identifiers and links (`CHIP-2026-12_PQKM` [Active Research], `CHIP-2026-06_GS`, `CHIP-2026-06_OSH`), aligned commitment size phrasing with `PQKM` v0.4 SHA-384 bare P2S outputs, and recorded latest December 2026 milestones (OPTN Wallet experimental Quantumroot toggle, `rev7.1.1` SHRINCS mainnet verification, and `Verifier.cash` 128-bit PQ STARK verifiers).
 - **v1.0 — 2026-12-16**
     - Initial public release.
 
