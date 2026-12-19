@@ -6,7 +6,7 @@
         Owners: bitcoincashautist (ac-A60AB5450353F40E)
         Type: Informational
         Layers: Consensus, Applications, Wallet Standards
-        Version: 1.1
+        Version: 1.1.1
         Status: Draft
 
 ## Summary
@@ -200,7 +200,11 @@ but cannot reverse completed spends.
 The network cannot determine how a private key was obtained. If no earlier
 valid commitment is presented and all applicable migration requirements are
 satisfied, consensus evaluates the available cryptographic evidence without
-attempting to establish the claimant's identity or circumstances.
+attempting to establish the claimant's identity or circumstances. Even when
+competing commitments exist, consensus evaluates only chronological priority—it
+cannot distinguish an original holder from a third party, multiple commitments
+by the same holder, classical compromise, or competing post-breakthrough
+claimants.
 
 In the case of genuinely abandoned holdings, independent recovery may
 eventually be regarded as a form of *digital salvage*, analogous to historical
@@ -225,10 +229,11 @@ exist strictly to protect original holders' right to detect and supersede
 competing claims—not to manage market price—several physical, economic, and
 protocol realities naturally bound supply shock:
 
-- **Non-zero recovery cost and serial compute bottlenecks ("quantum mining"):**
+- **Non-zero recovery cost and serial compute bottlenecks ("quantum remining"):**
   A cryptographically relevant quantum computer does not derive millions of
   keys simultaneously at zero cost. Each exposed key requires dedicated compute
-  time and capital expenditure, naturally staggering any recovery over time.
+  time and capital expenditure (without contributing to proof-of-work security),
+  naturally staggering any recovery over time.
 - **Economic self-interest:** An actor expending substantial compute to recover
   keys carries an effective acquisition cost basis and faces ordinary market
   incentives to liquidate or spend gradually into demand rather than collapsing
@@ -689,7 +694,9 @@ Readiness can still be tracked through two privacy-preserving signals:
    creates asymmetric deterrence: an attacker must spend compute to derive a
    key, publish a newer commitment, and expose their claim for the full
    challenge period—gambling that no older commitment in the pool already
-   protects that key.
+   protects that key, whether placed by the original holder or by an earlier
+   competing claimant (so even falling cracking costs do not make targeting
+   high-value keys risk-free).
 
 ## How Advance Commitments Could Work (In Plain English)
 
@@ -718,7 +725,7 @@ does not move or lock up your coins.**
 3. **Open the envelope when needed:** Under the proposed migration rules (once
    ordinary spending with the compromised key is restricted or a reveal is
    initiated), opening an envelope registers the replacement instruction and
-   starts a multi-month waiting period. Even if an attacker opens a competing
+   starts an age-sensitive waiting period. Even if an attacker opens a competing
    claim first, wallets or alert services can notify you during the waiting
    period; opening your earlier envelope automatically supersedes theirs. An
    earlier commitment can protect holdings that remain unspent, but it cannot
@@ -908,7 +915,7 @@ recorded against the specific roadmap version reviewed.
 
 *Short-form strategic alignment statement:*
 
-> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.1), including
+> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.1.1), including
 > proactive post-quantum preparation and permissionless
 > commit–reveal–delay–challenge migration with priority for earlier valid
 > commitments, subject to independent review of individual technical
@@ -1029,6 +1036,9 @@ recorded against the specific roadmap version reviewed.
 
 ## Changelog
 
+- **v1.1.1 — 2026-12-19**
+    - Clarified consensus neutrality on contested claims (priority only, never identity or ownership), noted non-PoW "quantum remining" compute cost, and expanded blinded commitment deterrence to cover earlier competing claimants (`v1.0` stakeholder statements remain valid).
+    - Fixed diagram layout and styling in `assets/pq-roadmap.{html,png}` (Track B subtitle clearance, `3 <-> 4` arrowheads, `DRAFT / PROPOSED` badge) and `assets/commit-reveal-timeline.{html,png}` (callout header CSS specificity, `~621 sats`, Card 1 key-link wording, age-sensitive wait label).
 - **v1.1 — 2026-12-19**
     - Added strategic rationale sections without altering the core strategic direction (`v1.0` stakeholder statements remain valid): **Economic Realities of Dormant Holdings** (compute bottlenecks, economic self-interest, incidental staggering via age-sensitive/age-proportional dispute windows, and historical supply-absorption precedent), **Measuring Adoption Without Dedicated PQ Address Types** (preserving `P2PKH`/`P2SH` alongside backward-looking active-flow metrics and forward-looking countable blinded `OP_CRYPTOCOMMIT` deterrence), pre-crisis Step 7 activation (the `ABLA` precedent), and a brief BCH architectural lineage note (`authchains`, CashTokens state indexing, detached witnesses, `PMv3`/`TXv5`).
     - Updated `CHIP-2026-06_OSH` status to `Proposed`, linked `pqcash` and `CHIP-2026-06_GS`'s GitLab repository, and harmonized advance-commitment dust phrasing to `~621 satoshis`.

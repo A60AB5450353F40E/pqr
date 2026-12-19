@@ -81,6 +81,8 @@
     height: auto;
   }
   .title { font-family: var(--font-sans); font-weight: 700; fill: var(--foreground); }
+  .title.warn { fill: var(--warning-text); }
+  .title.c2 { fill: var(--chart-2-text); }
   .sub { font-family: var(--font-sans); font-weight: 500; fill: var(--muted-foreground); }
   .body { font-family: var(--font-sans); font-weight: 400; fill: var(--muted-foreground); }
   .badge-txt { font-family: var(--font-sans); font-weight: 700; letter-spacing: 0.03em; }
@@ -136,7 +138,7 @@
     <!-- Box C -->
     <rect x="630" y="56" width="286" height="104" rx="9" fill="var(--card)" stroke="var(--success)" stroke-width="1.5" filter="url(#card-shadow)"/>
     <text x="644" y="81" font-size="13.5" class="title">C. Timestamp on Bitcoin Cash</text>
-    <text x="644" y="103" font-size="11.8" class="body">A tiny on-chain output (~600 sats)</text>
+    <text x="644" y="103" font-size="11.8" class="body">A tiny on-chain output (~621 sats)</text>
     <text x="644" y="121" font-size="11.8" class="body">permanently records block height H1.</text>
     <text x="644" y="139" font-size="11.8" class="body">Your main balance never moves.</text>
 
@@ -151,7 +153,7 @@
 
     <!-- Waiting Period Highlight Span -->
     <rect x="470" y="276" width="364" height="24" rx="12" fill="var(--warning-bg)" stroke="var(--warning)" stroke-width="1.2"/>
-    <text x="652" y="266" text-anchor="middle" font-size="10.2" class="badge-txt" fill="var(--warning-text)">PROPOSED WAITING PERIOD (ILLUSTRATIVE: 3–36 MONTHS; SUBJECT TO REVIEW)</text>
+    <text x="652" y="266" text-anchor="middle" font-size="10.2" class="badge-txt" fill="var(--warning-text)">PROPOSED WAITING PERIOD (AGE-SENSITIVE; SUBJECT TO REVIEW)</text>
 
     <!-- Vertical Connectors -->
     <line x1="106" y1="298" x2="106" y2="336" stroke="var(--success)" stroke-width="1.4" stroke-dasharray="3 3"/>
@@ -183,9 +185,9 @@
     <text x="32" y="388" font-size="13" class="title">1. Seal Envelope</text>
     <text x="32" y="409" font-size="11.5" class="body">Records fingerprint</text>
     <text x="32" y="426" font-size="11.5" class="body">at block H1 in advance.</text>
-    <text x="32" y="448" font-size="11.5" class="body">Coins stay untouched</text>
-    <text x="32" y="465" font-size="11.5" class="body">while protected key</text>
-    <text x="32" y="482" font-size="11.5" class="body">remains concealed.</text>
+    <text x="32" y="448" font-size="11.5" class="body">Coins stay untouched;</text>
+    <text x="32" y="465" font-size="11.5" class="body">the link to your key</text>
+    <text x="32" y="482" font-size="11.5" class="body">stays hidden on-chain.</text>
 
     <!-- Card 2: Key Compromised -->
     <rect x="204" y="338" width="168" height="168" rx="9" fill="var(--card)" stroke="var(--danger)" stroke-width="1.4" filter="url(#card-shadow)"/>
@@ -234,13 +236,13 @@
     <!-- Bottom Dual Callout Bars -->
     <!-- Left Callout: No Q-Day Cutoff Needed -->
     <rect x="22" y="520" width="442" height="78" rx="9" fill="var(--warning-tint)" stroke="#fcd34d" stroke-width="1.2"/>
-    <text x="36" y="543" font-size="12" class="title" fill="var(--warning-text)">No Q-Day Cutoff Needed — Monitoring Still Matters</text>
+    <text x="36" y="543" font-size="12" class="title warn">No Q-Day Cutoff Needed — Monitoring Still Matters</text>
     <text x="36" y="563" font-size="11.5" class="body">Consensus only checks which valid commitment came first. Waiting periods</text>
     <text x="36" y="581" font-size="11.5" class="body">and alert services give holders time to detect and supersede newer claims.</text>
 
     <!-- Right Callout: Intermediate Recovery Key -->
     <rect x="476" y="520" width="442" height="78" rx="9" fill="var(--chart-2-tint)" stroke="#c4b5fd" stroke-width="1.2"/>
-    <text x="490" y="543" font-size="12" class="title" fill="var(--chart-2-text)">Intermediate Recovery Key (No PQ Lock-In Today)</text>
+    <text x="490" y="543" font-size="12" class="title c2">Intermediate Recovery Key (No PQ Lock-In Today)</text>
     <text x="490" y="563" font-size="11.5" class="body">Your H1 envelope can target a confidential fresh key today and later</text>
     <text x="490" y="581" font-size="11.5" class="body">chain to whichever PQ scheme Bitcoin Cash activates in the future.</text>
   </svg>

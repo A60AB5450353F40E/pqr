@@ -88,6 +88,9 @@
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--subtle-foreground)"/>
       </marker>
+      <marker id="arr-warn-sm" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--warning)"/>
+      </marker>
       <marker id="arr-c1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--chart-1)"/>
       </marker>
@@ -139,7 +142,7 @@
     <text x="404" y="181" font-size="11.5" class="body">sealed commitment.</text>
 
     <!-- Coordinated Connector 3 <-> 4 -->
-    <line x1="559" y1="138" x2="571" y2="138" stroke="var(--warning)" stroke-width="1.7" marker-start="url(#arr)" marker-end="url(#arr)"/>
+    <line x1="558" y1="138" x2="572" y2="138" stroke="var(--warning)" stroke-width="1.6" marker-start="url(#arr-warn-sm)" marker-end="url(#arr-warn-sm)"/>
 
     <!-- Step 4 -->
     <rect x="574" y="56" width="162" height="164" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
@@ -152,7 +155,7 @@
     <text x="584" y="181" font-size="11.5" class="body">restoration first.</text>
 
     <!-- Arrow (3+4) -> 5 -->
-    <line x1="736" y1="138" x2="749" y2="138" stroke="var(--subtle-foreground)" stroke-width="1.7" marker-end="url(#arr)"/>
+    <line x1="737" y1="138" x2="749" y2="138" stroke="var(--subtle-foreground)" stroke-width="1.7" marker-end="url(#arr)"/>
 
     <!-- Step 5 -->
     <rect x="752" y="56" width="164" height="164" rx="9" fill="var(--card)" stroke="var(--warning)" stroke-width="1.4" filter="url(#card-shadow)"/>
@@ -168,22 +171,22 @@
     <rect x="8" y="282" width="924" height="186" rx="12" fill="var(--band)" stroke="var(--border)" stroke-width="1.2"/>
     <rect x="22" y="294" width="224" height="24" rx="12" fill="var(--chart-1-bg)" stroke="#93c5fd" stroke-width="1"/>
     <text x="134" y="310" text-anchor="middle" font-size="10.5" class="badge-txt" fill="var(--chart-1-text)">TRACK B: NETWORK UPGRADES</text>
-    <text x="294" y="310" font-size="12.5" class="sub">Parallel tracks — reviewed and activated in either order</text>
+    <text x="677" y="310" text-anchor="middle" font-size="12" class="sub">Parallel — review &amp; activate in either order</text>
 
     <!-- BRIDGE ARROWS: TRACK A -> TRACK B -->
     <line x1="281" y1="220" x2="281" y2="324" stroke="var(--success)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-ok)"/>
     <text x="269" y="262" text-anchor="end" font-size="11" class="edge-lbl">Aligned key formats</text>
 
     <line x1="520" y1="220" x2="520" y2="324" stroke="var(--chart-1)" stroke-width="2" marker-end="url(#arr-c1)"/>
-    <text x="530" y="262" text-anchor="start" font-size="11" class="edge-lbl">Format dependency (3 -&gt; 7)</text>
+    <text x="530" y="262" text-anchor="start" font-size="11" class="edge-lbl">Format dependency (3 &#x2192; 7)</text>
 
     <line x1="834" y1="220" x2="834" y2="324" stroke="var(--chart-1)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-c1)"/>
     <text x="822" y="262" text-anchor="end" font-size="11" class="edge-lbl">Advance commitments</text>
 
     <!-- Step 6 (Left Parallel Track B1) -->
     <rect x="22" y="328" width="414" height="126" rx="9" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" filter="url(#card-shadow)"/>
-    <rect x="34" y="338" width="214" height="20" rx="10" fill="var(--chart-2-bg)"/>
-    <text x="141" y="352" text-anchor="middle" font-size="10" class="badge-txt" fill="var(--chart-2-text)">TRACK B1 · INDEPENDENT (DRAFT)</text>
+    <rect x="34" y="338" width="278" height="20" rx="10" fill="var(--chart-2-bg)"/>
+    <text x="173" y="352" text-anchor="middle" font-size="9.6" class="badge-txt" fill="var(--chart-2-text)">TRACK B1 · INDEPENDENT (DRAFT / PROPOSED)</text>
     <text x="34" y="380" font-size="13" class="title">6. Native PQ Sigs (CHIP-2026-06_GS / _OSH)</text>
     <text x="34" y="402" font-size="12" class="body">Adds native PQ/hybrid verification to signature</text>
     <text x="34" y="420" font-size="12" class="body">opcodes (plus OP_SIGHASH introspection).</text>
