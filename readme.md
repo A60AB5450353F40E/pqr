@@ -2,11 +2,11 @@
 
         Title: CHIP-2026-12_PQR: Bitcoin Cash Post-Quantum Readiness Roadmap
         First Submission Date: 2026-12-16
-        Last Reviewed: 2026-12-18
+        Last Reviewed: 2026-12-19
         Owners: bitcoincashautist (ac-A60AB5450353F40E)
         Type: Informational
         Layers: Consensus, Applications, Wallet Standards
-        Version: 1.0.1
+        Version: 1.1
         Status: Draft
 
 ## Summary
@@ -64,7 +64,9 @@ schedule.
 > participants.
 >
 > **Quick links:** [Guidance for BCH holders](#what-does-this-mean-for-ordinary-bch-holders)
+> · [Dormant-supply economics](#economic-realities-of-dormant-holdings)
 > · [Roadmap overview](#roadmap-overview) · [Live progress tracker](#live-progress-tracker)
+> · [Measuring adoption](#measuring-adoption-without-dedicated-pq-address-types)
 > · [What endorsement means](#scope-of-strategic-agreement-and-decision-horizons)
 > · [How to contribute](#how-stakeholders-can-contribute) · [Stakeholder statements](#stakeholder-statements)
 
@@ -214,6 +216,38 @@ presumed ownership.
 **No keys, no claim. No administrative exceptions. No expiration of the
 opportunity to prove control.**
 
+### Economic Realities of Dormant Holdings
+
+Rejecting protocol-directed confiscation does not imply that millions of
+dormant coins—including Satoshi-era holdings—would hit the market
+instantaneously following a cryptographic breakthrough. While challenge windows
+exist strictly to protect original holders' right to detect and supersede
+competing claims—not to manage market price—several physical, economic, and
+protocol realities naturally bound supply shock:
+
+- **Non-zero recovery cost and serial compute bottlenecks ("quantum mining"):**
+  A cryptographically relevant quantum computer does not derive millions of
+  keys simultaneously at zero cost. Each exposed key requires dedicated compute
+  time and capital expenditure, naturally staggering any recovery over time.
+- **Economic self-interest:** An actor expending substantial compute to recover
+  keys carries an effective acquisition cost basis and faces ordinary market
+  incentives to liquidate or spend gradually into demand rather than collapsing
+  liquidity in a single event.
+- **Incidental staggering from dispute windows:** Age-sensitive or
+  age-proportional challenge windows (for example, scaling dispute time with
+  UTXO dormancy up to a cap, subject to technical review in Step 7) give
+  long-dormant cold-storage holders realistic detection time—and incidentally
+  spread out the eligibility of ancient holdings without turning market
+  intervention into a consensus mandate.
+- **Historical supply-absorption precedent:** Bitcoin Cash has already absorbed
+  larger zero-cost-basis supply redistributions than Satoshi-era holdings—from
+  the 2017 fork onward, including a late-2018 redistribution wave of roughly
+  2.3 million BCH—while continuing to operate uninterrupted.
+
+Establishing this framework calmly ahead of time gives holders and markets a
+clear, predictable status quo instead of leaving dormant-supply anxiety
+unresolved until a crisis occurs.
+
 ### Prior Work and Independent Convergence
 
 This strategy builds on earlier research and practical experimentation:
@@ -243,6 +277,14 @@ cryptographic evidence in advance; this roadmap proposes bringing deterministic
 priority for earlier valid commitments into consensus so migration enforcement
 does not depend on optional wallet flagging or agreeing on an official Q-Day
 cutoff.
+
+At the protocol-engineering level, this migration model also converges familiar
+Bitcoin Cash design patterns: multi-hop key-attestation chains (akin to
+`authchains`), identity-keyed state indexing (informed by CashTokens design
+experience), detached supplementary witnesses (preserving immutable `secp256k1`
+contracts without breaking introspection), and generalized transaction-format
+evolution (adjacent to `PMv3` and `TXv5` research), while leaving exact
+consensus data structures to independent Step 7 review.
 
 ## Why Prepare Now — and Why Bitcoin Cash Is Well Positioned
 
@@ -338,7 +380,7 @@ converging on ecosystem adoption and long-term cryptographic agility (Step 8).
 
 ## Live Progress Tracker
 
-*Last reviewed: 2026-12-18.*
+*Last reviewed: 2026-12-19.*
 
 Rather than collapsing progress into a single label, this tracker separates
 **implementation**, **independent review**, and **deployment / next
@@ -347,12 +389,12 @@ deliverable**:
 | Step | Milestone | Specification / Implementation | Independent Review | Deployment / Next Verifiable Deliverable |
 | --- | --- | --- | --- | --- |
 | 1 | Improved Wallet Practices (Single-Use Keys & Balance Splitting) | Available (boosted by accepted May '27 `CHIP-2025-03`) | Established practice | Adoption underway (e.g., Coinbase BCH rollout Dec 2026–Feb 2027); publish concise wallet & custodian guidance |
-| 2a | Script PQ Vaults & PQ STARKs (`rev7.0`/`rev7.1.1`, `PQVault`, `Quantumroot`, `Verifier.cash`) | Mainnet demonstrations (`rev7.0` frozen + `rev7.1.1` SHRINCS verified; `PQVault` `rev3.0` live; `Quantumroot` experimental in OPTN Wallet; 128-bit STARKs on BCHN v29.1.0) | Lean 4 / Z3 formal verification (`PQVault`, `Verifier.cash`); external audits & `R1`–`R6` review pending | Independent audit of pinned vault & STARK specs + cross-wallet recovery demo across two independent implementations |
+| 2a | Script PQ Vaults & PQ STARKs (`pqcash` `rev7.0`/`rev7.1.1`, `PQVault`, `Quantumroot`, `Verifier.cash`) | Mainnet demonstrations (`rev7.0` frozen + `rev7.1.1` SHRINCS verified; `PQVault` `rev3.0` live; `Quantumroot` experimental in OPTN Wallet; 128-bit STARKs on BCHN v29.1.0) | Lean 4 / Z3 formal verification (`PQVault`, `Verifier.cash`); external audits & `R1`–`R6` review pending | Independent audit of pinned vault & STARK specs + cross-wallet recovery demo across two independent implementations |
 | 2b | Established Wallet & Full-Node Vault Support | Proposed | Pending | Maintainer-reviewed integration design for BCHN and peer custody software |
 | 3 | Minimal Advance Commitment Standard | Proposed | Pending | Spin off standalone commitment spec & test vectors from candidate `CHIP-2026-12_PQKM` + stakeholder sign-off in principle |
 | 4 | Reliable Long-Term Recovery Standard | Proposed | Pending | Hardened HD derivation & encrypted backup spec + cross-wallet restoration tests |
 | 5 | Optional Wallet-Assisted Advance Commitments | Pending Steps 3–4 (`P2S` live today) | Pending | Opt-in wallet prototype validated against Step 3–4 vectors and restoration tests |
-| 6a | Signature Hash Introspection (`CHIP-2026-06_OSH`, `OP_SIGHASH`) | Draft CHIP + prototype BCHN MR `!2119` (targeting May 2028) | Ongoing discussion | Finalize cost accounting & align for May 2028 (shrinks Script vaults and completes `OP_CHECKSIG == OP_SIGHASH + OP_CHECKDATASIG`) |
+| 6a | Signature Hash Introspection (`CHIP-2026-06_OSH`, `OP_SIGHASH`) | Proposed CHIP + prototype BCHN MR `!2119` (targeting May 2028) | Ongoing discussion | Finalize cost accounting & align for May 2028 (shrinks Script vaults and completes `OP_CHECKSIG == OP_SIGHASH + OP_CHECKDATASIG`) |
 | 6b | Native Post-Quantum & Generic Signatures (`CHIP-2026-06_GS`) | Draft CHIP | Ongoing discussion | Reviewed reference implementation, benchmarks, and verification weights |
 | 7 | Existing-Key Migration (candidate: `CHIP-2026-12_PQKM`) | Active Research (v0.4 WIP; not yet a Draft CHIP) | Ongoing discussion | Finalize Phase 1 commitment contract (`SC-1`–`SC-10`), formalize state machine & `outer_version = 5` envelope, reference implementation, and benchmarks |
 | 8 | Ecosystem Adoption & Long-Term Cryptographic Agility | Target state | Pending | Broad wallet, exchange, hardware, and contract adoption across Steps 6 + 7 |
@@ -405,7 +447,7 @@ upgrade to begin testing and adopting post-quantum custody.
 
 | Project | Contribution | Current Maturity |
 | --- | --- | --- |
-| [Universal PQ Vault Architecture](https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745) | Modular Script PQ vault profiles (`SLH-DSA-SHA2-128s`, hybrid, escape, MMR multisig) with aligned `CHIP-2026-06_GS` key tags | `rev7.0` specification freeze (all 7 paths live on mainnet) + experimental `rev7.1.1` SHRINCS (`0xf1`/`0xf2`) plug-ins verified across 9 mainnet paths; pending external audit |
+| [Universal PQ Vault Architecture](https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745) ([`pqcash`](https://gitlab.com/0353F40E/pqcash)) | Modular Script PQ vault profiles (`SLH-DSA-SHA2-128s`, hybrid, escape, MMR multisig) with aligned `CHIP-2026-06_GS` key tags | `rev7.0` specification freeze (all 7 paths live on mainnet) + experimental `rev7.1.1` SHRINCS (`0xf1`/`0xf2`) plug-ins verified across 9 mainnet paths; pending external audit |
 | [PQVault](https://pqvault.cash) | Non-custodial web wallet deploying the `rev3.0` hybrid + escape wrapper | Live mainnet application (with Lean 4 / Z3 / BCHN differential testing) |
 | [Quantumroot](https://blog.bitjson.com/quantumroot/) | Alternative CashToken-delegated LM-OTS vault with cross-address aggregation | Available as an [experimental feature](https://github.com/OPTNLabs/OPTNWallet/commit/02a63131125e5e422e093792954e54d41e85b05e) in [OPTN Wallet](https://www.optnlabs.com/wallet); external audit pending |
 | [Verifier.cash](https://www.verifier.cash/) ([BCR thread](https://bitcoincashresearch.org/t/on-chain-stark-zkvm-verifiers-for-bch-verifier-cash/2841)) | Pure-Script 128-bit post-quantum STARK & zkVM verifiers (`35.6 KB` Universal zkVM, `35.9 KB` WHIR private spend, `75.3 KB` Plonky3, `89.2 KB` BLAKE3+SHA-256) | Verified on unmodified BCHN v29.1.0 default mainnet relay rules; 100% Lean 4 bytecode certification for sub-36 KB leaders (`R1`–`R6` open human review underway) |
@@ -503,7 +545,7 @@ wallets can offer opt-in advance commitments:
   addresses, P2PK, exposed multisigs or contract keys).
 - With explicit user approval and clear disclosure of fees, backup
   requirements, and dependence on future consensus activation, publish a small
-  on-chain commitment (~600 satoshis, funded from unrelated change) without
+  on-chain commitment (~621 satoshis, funded from unrelated change) without
   moving the protected balance.
 
 Over time, a growing pool of commitments designed to conceal which keys they
@@ -566,9 +608,9 @@ as the current candidate consensus solution.
   key.
 - **Technical details subject to independent CHIP review:** Exact migration
   database accounting, state-growth pricing, tick-normalized waiting-period
-  durations, whether early commitments receive any reduced delay, and whether
-  the transaction extension format should be factored into a standalone
-  companion CHIP.
+  durations (including age-proportional scaling), whether early commitments
+  receive any reduced delay, and whether the transaction extension format
+  should be factored into a standalone companion CHIP.
 
 **Additional opportunity — Accelerated migration via zero-knowledge proofs of
 wallet seed provenance:** Many modern wallets derive their keys from a common
@@ -617,6 +659,38 @@ keys into active PQ keys); and bounded multi-hop migration plus an extensible
 signature registry support replacing future signature schemes if cryptanalysis
 ever weakens them.
 
+## Measuring Adoption Without Dedicated PQ Address Types
+
+Some post-quantum proposals introduce a dedicated address type so observers can
+tally what share of the UTXO set is visibly quantum-protected. This roadmap
+intentionally preserves existing `P2PKH` and `P2SH` address formats instead:
+
+- **Drop-in ecosystem compatibility:** Reusing `P2PKH` and `P2SH` preserves
+  compatibility with exchanges, legacy wallets, CashFusion, and Double-Spend
+  Proofs without fragmenting payment infrastructure.
+- **No proactive tagging or freeze groundwork:** Avoiding mandatory
+  migrated-coin address flags prevents routine surveillance of migrating
+  holders and avoids creating an on-chain threshold convenient for future
+  confiscation or freezing proposals.
+
+Readiness can still be tracked through two privacy-preserving signals:
+
+1. **Backward-looking active-flow metrics:** As active wallets adopt Script PQ
+   vaults (Step 2) or native hybrid signatures (Step 6), their share of rolling
+   spent volume (e.g., 30-day or 1-year active coins) becomes directly
+   observable on spend—much as CashFusion penetration is tracked across active
+   circulation—and can be surfaced alongside ancient-UTXO monitoring on public
+   dashboards (supplemented by optional user-initiated signaling where
+   desired).
+2. **Forward-looking blinded commitment counts:** Once Steps 3–5 roll out,
+   `OP_CRYPTOCOMMIT` outputs are publicly countable and age-trackable on-chain
+   *without disclosing which keys or UTXOs they protect*. A growing pool of
+   aged, blinded commitments both demonstrates ecosystem preparation and
+   creates asymmetric deterrence: an attacker must spend compute to derive a
+   key, publish a newer commitment, and expose their claim for the full
+   challenge period—gambling that no older commitment in the pool already
+   protects that key.
+
 ## How Advance Commitments Could Work (In Plain English)
 
 Imagine that a future breakthrough makes it possible for someone else to forge
@@ -634,7 +708,7 @@ does not move or lock up your coins.**
    naming a fresh replacement key you control, signs it with your existing key
    to demonstrate prior control of the key, and hashes it into a compact
    cryptographic fingerprint (e.g., 48-byte SHA-384 in `CHIP-2026-12_PQKM`). It
-   publishes that fingerprint in a tiny on-chain output (~600 satoshis). Your
+   publishes that fingerprint in a tiny on-chain output (~621 satoshis). Your
    main balance never moves, and the fingerprint itself does not disclose which
    key it protects.
 2. **Keep using your wallet normally:** While the commitment ages on-chain,
@@ -682,7 +756,7 @@ stakeholders to:
 | Specific `CHIP-2026-12_PQKM` database, burn, or transaction extension design | Separate technical review |
 | Specific PQ algorithms and verification weights in `CHIP-2026-06_GS` | Separate technical review |
 | Specific sighash introspection rules and costing in `CHIP-2026-06_OSH` | Separate technical review |
-| Exact waiting-period durations, reset windows, or early-commit delay rules | Separate technical review |
+| Exact waiting-period durations, age-proportional scaling, reset windows, or early-commit delay rules | Separate technical review |
 | Optional accelerated migration using zero-knowledge proofs of wallet seed provenance | Separate technical review |
 | Conditions for restricting compromised signature schemes and activation dates | Separate consensus decision |
 
@@ -702,11 +776,12 @@ stakeholders to:
    tests and published vectors; clear user-facing disclosures.
 3. **Decisions That Can Be Deferred to Consensus Upgrades (Steps 6–8):** Exact
    migration database design, undo semantics, and state-growth pricing;
-   tick-normalized waiting periods and contention reset windows; optional
-   acceleration through additional cryptographic proofs; transaction
-   extension architecture (including potential companion-CHIP extraction);
-   exact native PQ schemes, weights, and Track B1/B2 activation order; and
-   conditions for restricting standalone `secp256k1` spending.
+   tick-normalized waiting periods (including age-proportional scaling) and
+   contention reset windows; optional acceleration through additional
+   cryptographic proofs; transaction extension architecture (including
+   potential companion-CHIP extraction); exact native PQ schemes, weights, and
+   Track B1/B2 activation order; and conditions for restricting standalone
+   `secp256k1` spending.
 
 ## Security Reviews, Trust Boundaries, and Funding Priorities
 
@@ -743,6 +818,14 @@ recovery -> audit wallet integration.**
   Preparedness does not select an emergency activation date today, nor does it
   bypass coordination across independent node operators, miners, wallets, and
   exchanges.
+- **Activating migration ahead of time (the ABLA precedent):** Rather than
+  leaving existing-key migration as an unbuilt promise for an emergency fork,
+  the target state is to review, test, and activate Step 7 calmly on the normal
+  upgrade cycle—while keeping any restriction of legacy `secp256k1` spending as
+  a strictly separate consensus decision. Just as Bitcoin Cash's Adaptive
+  Blocksize Limit Algorithm (`ABLA`) settled blocksize uncertainty in advance,
+  an already-active, deterministic migration framework removes crisis guesswork
+  and stays unobtrusively dormant unless ever needed.
 
 ### Protecting Existing Spending Authority
 
@@ -825,7 +908,7 @@ recorded against the specific roadmap version reviewed.
 
 *Short-form strategic alignment statement:*
 
-> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.0.1), including
+> "We support the strategic direction of `CHIP-2026-12_PQR` (v1.1), including
 > proactive post-quantum preparation and permissionless
 > commit–reveal–delay–challenge migration with priority for earlier valid
 > commitments, subject to independent review of individual technical
@@ -921,7 +1004,7 @@ recorded against the specific roadmap version reviewed.
   (Accepted — Mainnet activation May 15, 2027).
 - bitcoincashautist & mainnet_pat (2026).
   [Universal Post-Quantum Vault Architecture and SLH-DSA-SHA2-128s Verifier in Bitcoin Cash Script](https://bitcoincashresearch.org/t/universal-post-quantum-vault-architecture-and-slh-dsa-sha2-128s-verifier-in-bitcoin-cash-script/2745)
-  (`rev7.0` specification freeze + experimental `rev7.1.1` SHRINCS plug-ins verified live on mainnet, pending external audit) and
+  ([`pqcash`](https://gitlab.com/0353F40E/pqcash); `rev7.0` specification freeze + experimental `rev7.1.1` SHRINCS plug-ins verified live on mainnet, pending external audit) and
   [PQVault](https://pqvault.cash) (`rev3.0` live on mainnet).
 - Dreyzehner, J. (2025).
   [Quantumroot: Quantum-Secure Vaults for Bitcoin Cash](https://blog.bitjson.com/quantumroot/)
@@ -934,10 +1017,10 @@ recorded against the specific roadmap version reviewed.
   (Active May 2026).
 - bitcoincashautist (2026).
   [CHIP-2026-06_OSH: Signature Hash Introspection (OP_SIGHASH)](https://bitcoincashresearch.org/t/chip-2026-06-osh-signature-hash-introspection-op-sighash/1869)
-  ([GitLab](https://gitlab.com/0353F40E/sighash); Draft, targeting May 2028).
+  ([GitLab](https://gitlab.com/0353F40E/sighash); Proposed, targeting May 2028).
 - mainnet_pat & bitcoincashautist (2026).
   [CHIP-2026-06_GS: Post-Quantum and Generic Signatures](https://bitcoincashresearch.org/t/chip-2026-06-gs-post-quantum-and-generic-signatures/1864)
-  (Draft).
+  ([GitLab](https://gitlab.com/mainnet-pat/chip-2026-06-generic-sigs); Draft).
 - bitcoincashautist (2026).
   [CHIP-2026-12_PQKM: Post-Quantum Key Migration for Bitcoin Cash](https://gitlab.com/0353F40E/pqkm)
   ([GitHub mirror](https://github.com/A60AB5450353F40E/pqkm); Active Research candidate solution; [discussion thread](https://bitcoincashresearch.org/t/chip-2026-12-pqkm-post-quantum-key-migration-for-bitcoin-cash/2732)).
@@ -946,6 +1029,9 @@ recorded against the specific roadmap version reviewed.
 
 ## Changelog
 
+- **v1.1 — 2026-12-19**
+    - Added strategic rationale sections without altering the core strategic direction (`v1.0` stakeholder statements remain valid): **Economic Realities of Dormant Holdings** (compute bottlenecks, economic self-interest, incidental staggering via age-sensitive/age-proportional dispute windows, and historical supply-absorption precedent), **Measuring Adoption Without Dedicated PQ Address Types** (preserving `P2PKH`/`P2SH` alongside backward-looking active-flow metrics and forward-looking countable blinded `OP_CRYPTOCOMMIT` deterrence), pre-crisis Step 7 activation (the `ABLA` precedent), and a brief BCH architectural lineage note (`authchains`, CashTokens state indexing, detached witnesses, `PMv3`/`TXv5`).
+    - Updated `CHIP-2026-06_OSH` status to `Proposed`, linked `pqcash` and `CHIP-2026-06_GS`'s GitLab repository, and harmonized advance-commitment dust phrasing to `~621 satoshis`.
 - **v1.0.1 — 2026-12-18**
     - Non-normative tracker and reference sync (`v1.0` stakeholder statements remain valid): updated renamed CHIP identifiers and links (`CHIP-2026-12_PQKM` [Active Research], `CHIP-2026-06_GS`, `CHIP-2026-06_OSH`), aligned commitment size phrasing with `PQKM` v0.4 SHA-384 bare P2S outputs, and recorded latest December 2026 milestones (OPTN Wallet experimental Quantumroot toggle, `rev7.1.1` SHRINCS mainnet verification, and `Verifier.cash` 128-bit PQ STARK verifiers).
 - **v1.0 — 2026-12-16**
