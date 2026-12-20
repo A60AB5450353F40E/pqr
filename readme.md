@@ -666,9 +666,18 @@ ever weakens them.
 
 ## Measuring Adoption Without Dedicated PQ Address Types
 
-Some post-quantum proposals introduce a dedicated address type so observers can
-tally what share of the UTXO set is visibly quantum-protected. This roadmap
-intentionally preserves existing `P2PKH` and `P2SH` address formats instead:
+Some proposals introduce a dedicated output and address type—either restricted
+exclusively to post-quantum schemes (as in earlier `P2QRH` concepts) or
+excluding standalone `secp256k1` (as in Bitcoin's
+[Waystone](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)
+proposal over [BIP 360 `P2MR`](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)'s
+`bc1z` format)—partly so observers can tally on-chain what share of the UTXO set
+has migrated off legacy cryptography (and on BTC, to eliminate Taproot's
+exposed output key). Even hashed script-tree outputs like `P2MR` still conceal
+their exact script logic until spend time, so gaining an on-chain signal
+requires restricting which signature schemes an output type may use. Because
+Bitcoin Cash already hashes keys and scripts at rest in `P2PKH` and `P2SH`,
+this roadmap intentionally preserves existing address formats instead:
 
 - **Drop-in ecosystem compatibility:** Reusing `P2PKH` and `P2SH` preserves
   compatibility with exchanges, legacy wallets, CashFusion, and Double-Spend
@@ -1031,8 +1040,16 @@ recorded against the specific roadmap version reviewed.
 - bitcoincashautist (2026).
   [CHIP-2026-12_PQKM: Post-Quantum Key Migration for Bitcoin Cash](https://gitlab.com/0353F40E/pqkm)
   ([GitHub mirror](https://github.com/A60AB5450353F40E/pqkm); Active Research candidate solution; [discussion thread](https://bitcoincashresearch.org/t/chip-2026-12-pqkm-post-quantum-key-migration-for-bitcoin-cash/2732)).
+- Beast, H., Heilman, E., & Duke, I. F. (2024–2026).
+  [BIP 360: Pay-to-Merkle-Root (P2MR)](https://github.com/bitcoin/bips/blob/master/bip-0360.mediawiki)
+  (Draft v0.13.0 — SegWit v2 `bc1z` script-tree output type for Bitcoin).
+- Wuille, P., et al. (2026-12-17).
+  [Waystone: Bitcoin cryptography upgrade proposal](https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789)
+  (Delving Bitcoin — `P2MR`-based upgrade combining `secp521r1` and `SHRINCS`,
+  excluding standalone `secp256k1` to make migration visible on-chain).
 - conduition, Heilman, E., Nick, J., et al. (2026).
-  [SHRINCS: Shrunken SPHINCS Draft BIP](https://github.com/SHRINCS/shrincs-bip).
+  [SHRINCS: Shrunken SPHINCS Draft BIP](https://github.com/SHRINCS/shrincs-bip)
+  ([BIP 363 PR `bitcoin/bips#2407`](https://github.com/bitcoin/bips/pull/2407)).
 
 ## Changelog
 
